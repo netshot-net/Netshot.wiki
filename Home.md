@@ -13,5 +13,5 @@ Welcome to the Netshot wiki!
 * [Snapshot troubleshooting](https://github.com/netfishers-onl/Netshot/wiki/Snapshot-troubleshooting)
 
 # Developer guides
-* Compiling Netshot from sources
+* [Compiling Netshot from sources](https://github.com/netfishers-onl/Netshot/wiki/Compiling-Netshot-from-sources)
 * [Writing a new driver for Netshot](https://github.com/netfishers-onl/Netshot/wiki/Writing-a-new-driver-for-Netshot)
