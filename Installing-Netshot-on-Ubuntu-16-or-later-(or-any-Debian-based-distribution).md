@@ -1,11 +1,11 @@
-1. Download and unzip the Netshot distribution file
+**1. Download and unzip the Netshot distribution file**
 
 * Select your version on the [Release page](https://github.com/netfishers-onl/Netshot/releases) and copy the URL to the .zip file.
 * Download that file onto your Ubuntu server and unzip:
 `$ wget https://github.com/netfishers-onl/Netshot/releases/download/vX.Y.Z/netshot_X.Y.Z.zip`
 `$ unzip netshot_X.Y.Z.zip``
 
-2. Install a database server
+**2. Install a database server**
 
 * First choice is MySQL:
 `$ sudo apt-get install mysql-server`
@@ -13,7 +13,7 @@
 * PostgreSQL is also supported, starting with Netshot 0.10.x:
 `$ sudo apt-get install postgresql``
 
-3. Install Oracle Java 8
+**3. Install Oracle Java 8**
 
 Using the PPA is probably the easiest way to go.
 
@@ -27,11 +27,11 @@ Check the running Java version:
 `$ java -version 2>&1 | grep version`
 This should give 1.8.x
 
-4. Add a dedicated system user
+**4. Add a dedicated system user**
 
 `$ sudo adduser --system --home /usr/local/netshot --disabled-password --disabled-login netshot`
 
-5. Create the SSL certificate
+**5. Create the SSL certificate**
 
 `$ sudo keytool -genkey -keyalg RSA -alias selfsigned -keystore netshot.jks -storepass password -validity 3600 -keysize 2048`
 Press Enter when asked for a password.
@@ -41,7 +41,7 @@ Press Enter when asked for a password.
 
 This is how to generate a local certificate, but for production purpose you are obviously encouraged to request and install a certificate approved by an authority you trust, and to use another password.
 
-6. Prepare files
+**6. Prepare files**
 
 `$ sudo cp netshot.jar /usr/local/netshot`
 `$ sudo mkdir /usr/local/netshot/drivers`
@@ -54,7 +54,7 @@ This is how to generate a local certificate, but for production purpose you are 
 `$ sudo cp systemd-netshot /etc/systemd/system/netshot.service`
 `$ sudo systemctl enable netshot.service`
 
-7. Create database and user
+**7. Create database and user**
 
 If you've chosen MySQL:
 `$ mysql -u root`
@@ -72,12 +72,12 @@ And update `/etc/netshot.conf` to use the PostgreSQL driver rather than MySQL:
 `netshot.db.url = jdbc:postgresql://localhost/netshot01`
 
 
-8. Start Netshot service
+**8. Start Netshot service**
 
 `$ sudo service netshot start`
 
 
-9. Manually create the initial user
+**9. Manually create the initial user**
 
 If you've chosen MySQL:
 `$ mysql -u root`
@@ -95,7 +95,8 @@ Use the account _netshot_ (password _netshot_) for the initial login (then you c
 create the real users in the Admin section).
 
 
-10. Optional - UDP port translation
+**10. Optional - UDP port translation**
+
 If you want Netshot to detect changes from Syslog and/or SNMP messages sent by
 the devices, you can translate the UDP ports using iptables:
 
