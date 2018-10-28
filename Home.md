@@ -15,3 +15,7 @@ Welcome to the Netshot wiki!
 # Developer guides
 * [Compiling Netshot from sources](https://github.com/netfishers-onl/Netshot/wiki/Compiling-Netshot-from-sources)
 * [Writing a new driver for Netshot](https://github.com/netfishers-onl/Netshot/wiki/Writing-a-new-driver-for-Netshot)
+
+# Contact, support
+
+[contact@netfishers.onl](mailto:contact@netfishers.onl)
