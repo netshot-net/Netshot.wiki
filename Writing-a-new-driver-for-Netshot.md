@@ -1,3 +1,6 @@
+# Introduction
+Netshot uses drivers to talk to the network equipments. These drivers are JavaScript files. Netshot is distributed with some drivers, but anyone may write and load new drivers.
+
 # Information to collect
 Before writing any code, you need to get answers for all the following questions.
 
@@ -170,3 +173,5 @@ GigabitEthernet1/0/1 is up, line protocol is up (connected)
 
 **Upon configuration change, will the device generate a specific SNMP trap?**
 > Yes, OID `1.3.6.1.4.1.9.9.43.1.1.6.1.5` with value 3.
+
+# Writing the driver
