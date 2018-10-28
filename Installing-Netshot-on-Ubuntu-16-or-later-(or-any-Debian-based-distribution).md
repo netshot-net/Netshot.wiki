@@ -10,9 +10,11 @@
 **2. Install a database server**
 
 * First choice is MySQL:
+
 `$ sudo apt-get install mysql-server`
 
 * PostgreSQL is also supported, starting with Netshot 0.10.x:
+
 `$ sudo apt-get install postgresql`
 
 **3. Install Oracle Java 8**
