@@ -1,8 +1,8 @@
 Welcome to the Netshot wiki!
 
 # Installation guides
-* Installing Netshot on Ubuntu 16 or later (or any Debian-based distribution)
-* Installing Netshot on Redhat or CentOS
+* [Installing Netshot on Ubuntu 16 or later (or any Debian-based distribution)](https://github.com/netfishers-onl/Netshot/wiki/Installing-Netshot-on-Ubuntu-16-or-later-(or-any-Debian-based-distribution))
+* [Installing Netshot on Redhat or CentOS](https://github.com/netfishers-onl/Netshot/wiki/Installing-Netshot-on-Redhat-or-CentOS)
 * [Release notes](https://github.com/netfishers-onl/Netshot/blob/master/dist/README.txt)
 * [Upgrade guide](https://github.com/netfishers-onl/Netshot/wiki/Updating-Netshot-to-a-new-version)
 
