@@ -5,7 +5,7 @@ You can find the list of "official" Netshot driver files [here](https://github.c
 If you want to write your own driver, or want to install a patched version of an existing driver, you can load that additional driver into Netshot by following these simple steps:
 
 1. Copy the driver (file.js) to the server where Netshot runs, into the driver folder, `/usr/local/netshot/drivers` by default.
-2. In the Netshot Web interface, as an admin user, go to the Admin tab and click `Reload the drivers`.
+2. In the Netshot Web interface, as an admin user, go to the Admin tab and click `Reload the drivers` at the bottom of the page.
 3. You should then see the version of the driver updated in the table of drivers. The next snapshot should use the updated version.
 
 Notes:
