@@ -114,7 +114,7 @@ If you've chosen PostgreSQL:
 
 `# \c netshot01;`
 
-`# INSERT INTO "user" (id, level, local, username, hashed_password) VALUES (0, 1000, B'1', 'netshot', '7htrot2BNjUV/g57h/HJ/C1N0Fqrj+QQ');`
+`# INSERT INTO "user" (id, level, local, username, hashed_password) VALUES (0, 1000, TRUE, 'netshot', '7htrot2BNjUV/g57h/HJ/C1N0Fqrj+QQ');`
 
 Now you should be able to access Netshot with a browser, on
 [https://localhost:8443/](https://localhost:8443/) on the machine itself.
