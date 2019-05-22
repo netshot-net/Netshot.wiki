@@ -1,3 +1,5 @@
+**Important note: Downgrades are only supported by restoring a backup of the database.**
+
 1. Get the version from the [Netshot Release Page](https://github.com/netfishers-onl/Netshot/releases), and unzip it on your Netshot server, in a temporary folder:
 `$ unzip netshot_x.y.z.zip`
 
