@@ -39,7 +39,7 @@ This should give 1.8.x
 
 **5. Create the SSL certificate**
 
-`$ sudo keytool -genkey -keyalg RSA -alias selfsigned -keystore netshot.jks -storepass password -validity 3600 -keysize 2048`
+`keytool -genkey -keyalg RSA -alias selfsigned -keystore netshot.pfx -storepass password -validity 820 -keysize 4096 -storetype pkcs12 -ext san=dns:localhost -dname "CN=localhost, OU=Netshot, O=Netshot, L=A, ST=OCC, C=FR" -ext KeyUsage=nonRepudiation,digitalSignature,keyEncipherment -ext ExtendedKeyUsage=serverAuth`
 Press Enter when asked for a password.
 
 `$ sudo mv netshot.jks /usr/local/netshot`
