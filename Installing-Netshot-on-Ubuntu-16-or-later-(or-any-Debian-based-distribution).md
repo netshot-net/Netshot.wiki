@@ -49,6 +49,8 @@ Press Enter when asked for a password (we don't use an additional password to pr
 
 This is how to generate a local certificate, but for production purpose you are obviously encouraged to request and install a certificate approved by an authority you trust, and to use another password.
 
+Note: The PKCS12 keystore (as in this example) is supported by Netshot 0.14.1. For an older version you still need a JKS keystore.
+
 **6. Prepare files**
 
 `$ sudo cp netshot.jar /usr/local/netshot`
