@@ -43,7 +43,7 @@ This should give 1.8.x
 
 Press Enter when asked for a password (we don't use an additional password to protect the key in the keystore).
 
-`$ sudo mv netshot.jks /usr/local/netshot`
+`$ sudo mv netshot.pfx /usr/local/netshot`
 
 `$ sudo chmod o-r /usr/local/netshot`
 
