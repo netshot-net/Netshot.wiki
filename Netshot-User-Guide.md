@@ -239,11 +239,30 @@ The entry point in the script is the run function. This is what Netshot will cal
 
 For example, the Cisco IOS driver defines the configure macro which brings you to the _configure_ well-known mode, where you can enter configuration commands that will apply to the running configuration. It also defines the end macro to quit the _configure_ mode, and the save macro to copy the running to the startup configuration. Thus to change the description of interface GigabitEthernet0/0/16, run the following script:
 
-function run(cli, device) { cli.macro("configure"); cli.command("interface GigabitEthernet0/0/16"); cli.command("description New description"); cli.macro("end"); cli.macro("save"); }
+```javascript
+function run(cli, device) {
+	cli.macro("configure");
+	cli.command("interface GigabitEthernet0/0/16");
+	cli.command("description New description");
+	cli.macro("end");
+	cli.macro("save");
+}
+```
 
 The following script gets the actual OSPF router-id and writes it into the device comments:
 
-function run(cli, device) { cli.macro("enable"); var protocols = cli.command("show ip protocols"); var idPattern = /Routing Protocol is "ospf(.|\\r|\\n)+? Router ID (\[0-9\\.\]+)/; var match; if (match = idPattern.exec(protocols)) { var rid = match\[2\]; device.set("comments", "OSPF Router ID = " + rid); } }
+```javascript
+function run(cli, device) {
+	cli.macro("enable");
+	var protocols = cli.command("show ip protocols");
+	var idPattern = /Routing Protocol is "ospf(.|\r|\n)+? Router ID ([0-9\.]+)/;
+	var match;
+	if (match = idPattern.exec(protocols)) {
+		var rid = match[2];
+		device.set("comments", "OSPF Router ID = " + rid);
+	}
+}
+```
 
 Diagnostics
 -----------
@@ -357,12 +376,12 @@ To edit a rule, select it and click on the _Edit_ (wrench icon) button. You can 
 
 A rule will check the device attributes and return one of the following:
 
-*   _CONFORMING_: the device conforms to the policy.
-*   _NONCONFIRMING_: the device doesn't conform to the policy.
-*   _NOTAPPLICABLE_: the rule doesn't apply to the device.
-*   _DISABLED_: the rule is currently disabled.
-*   _EXEMPTED_: there is an exemption for this device and this rule.
-*   _INVALIDRULE_: this could happen if a rule script has syntax errors.
+*   `CONFORMING`: the device conforms to the policy.
+*   `NONCONFIRMING`: the device doesn't conform to the policy.
+*   `NOTAPPLICABLE`: the rule doesn't apply to the device.
+*   `DISABLED`: the rule is currently disabled.
+*   `EXEMPTED`: there is an exemption for this device and this rule.
+*   `INVALIDRULE`: this could happen if a rule script has syntax errors.
 
 There are two types of rules: text-based (or regular expression) rules and script-based (Javascript) rules.
 
@@ -654,11 +673,11 @@ A driver is a Javascript file.
 
 A driver must contain the following global objects:
 
-*   Info: object describing the driver.
-*   Device: object describing the specific attributes of this type of device.
-*   Config: object describing the attributes of a configuration of a device of this type (an history of these attributes will be kept, as opposed to the device attributes).
-*   CLI: object containing the logic to interact with the device's CLI, as a state machine.
-*   snapshot(cli, device, config, debug): a function to be called each time a snapshot on a device of this type is started.
-*   analyzeSyslog(message): function which will be automatically called whenever a Syslog message is received. The function must return true if it recognizes a configuration change notification for the type of device it supports.
-*   analyzeTrap(trap): function which will be automatically called whenever a trap message is received (with the right community). The function must return true if it recognizes a configuration change notification for the specific type of device it supports.
-*   snmpAutoDiscover(sysObjectID, sysDesc): function which will be called when a device is added to Netshot in autodiscovery mode. The driver will have to look at the sysObjectID and sysDesc and return true if it thinks it can support this device. If it returns true, Netshot will effectively add the device to the database, and assigns this driver to the device for future actions.
+*   `Info`: object describing the driver.
+*   `Device`: object describing the specific attributes of this type of device.
+*   `Config`: object describing the attributes of a configuration of a device of this type (an history of these attributes will be kept, as opposed to the device attributes).
+*   `CLI`: object containing the logic to interact with the device's CLI, as a state machine.
+*   `snapshot(cli, device, config, debug)`: a function to be called each time a snapshot on a device of this type is started.
+*   `analyzeSyslog(message)`: function which will be automatically called whenever a Syslog message is received. The function must return true if it recognizes a configuration change notification for the type of device it supports.
+*   `analyzeTrap(trap)`: function which will be automatically called whenever a trap message is received (with the right community). The function must return true if it recognizes a configuration change notification for the specific type of device it supports.
+*   `snmpAutoDiscover(sysObjectID, sysDesc)`: function which will be called when a device is added to Netshot in autodiscovery mode. The driver will have to look at the sysObjectID and sysDesc and return true if it thinks it can support this device. If it returns true, Netshot will effectively add the device to the database, and assigns this driver to the device for future actions.
