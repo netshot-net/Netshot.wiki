@@ -1,6 +1,3 @@
-Netshot user guide
-==================
-
 Overview
 --------
 
