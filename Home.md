@@ -8,7 +8,7 @@ Welcome to the Netshot wiki!
 
 
 # User guides
-* The main guide can be accessed within Netshot itself, by clicking the Help icon at the right of the main toolbar.
+* **[The main User Guide is here](https://github.com/netfishers-onl/Netshot/wiki/Netshot-User-Guide)**
 * [List of supported devices](https://github.com/netfishers-onl/Netshot/tree/master/src/main/resources/drivers)
 * [Snapshot troubleshooting](https://github.com/netfishers-onl/Netshot/wiki/Snapshot-troubleshooting)
 * [Loading an alternative driver into Netshot](https://github.com/netfishers-onl/Netshot/wiki/Loading-an-alternative-driver-into-Netshot)
