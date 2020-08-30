@@ -6,6 +6,6 @@ If snapshots keep failing on a specific device, you may want to collect a full t
 
 2. Double-click the icon (the yellow arrow), in order to display the checkbox `Enable full debug of the CLI session (only for troubleshooting)`. Tick the box and click `Save` to start the snapshot.
 
-![](https://user-images.githubusercontent.com/14115661/43369836-13f507de-9375-11e8-858c-78a7b38f7dbc.png)
+![](https://user-images.githubusercontent.com/14115661/91665298-d7b36700-eaf4-11ea-91d6-724586654713.png)
 
 3. After the snapshot has failed, just click the `Download debug logs` link to get the full trace.
