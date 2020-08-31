@@ -533,35 +533,35 @@ Netshot needs to be restarted after a change to the configuration file so the ne
 
 #### Logging configuration
 
-*   netshot.log.file = /var/log/netshot/netshot.log: sets the location and name of the main Netshot log file. Log files will be automatically rotated (see next settings). The default is netshot.log (current directory).
-*   netshot.log.file = CONSOLE: for debugging purpose, lets Netshot output its logs directly to stdout.
-*   netshot.log.maxsize = 1: sets the maximum size of the log file to 1MB. The default is 2. The log file will rotated when reaching this size.
-*   netshot.log.count = 10: sets the number of log files to keep. The default is 5.
-*   netshot.log.level = INFO: sets the global level of logs to send to the file. The default is WARN. The possible values are OFF, ERROR, WARN, INFO, DEBUG, TRACE, ALL. Changing this level might create lots of logs.
-*   netshot.log.class._ClassName_ = DEBUG: sets the log level of a specific class ClassName to a custom level. This obviously requires some knowledge of the Netshot internal code.
-*   netshot.log.audit.file = /var/log/netshot/audit.log: enables logging of audit-related messages (authentication, authorization) to the given file. Setting the audit level to something like INFO is also required.
-*   netshot.log.audit.level = INFO: sets the logging level of audit-related messages.
-*   netshot.log.syslog1.host = 10.0.16.16: enables remote logging (syslog) to the specified host. Increment the number, e.g. syslog2, syslog3, etc. to configure several syslog destinations.
-*   netshot.log.syslog1.facility = LOCAL7: sets the Syslog facility to use for the syslog server.
+*   `netshot.log.file = /var/log/netshot/netshot.log`: sets the location and name of the main Netshot log file. Log files will be automatically rotated (see next settings). The default is netshot.log (current directory).
+*   `netshot.log.file = CONSOLE`: for debugging purpose, lets Netshot output its logs directly to stdout.
+*   `netshot.log.maxsize = 1`: sets the maximum size of the log file to 1MB. The default is 2. The log file will rotated when reaching this size.
+*   `netshot.log.count = 10`: sets the number of log files to keep. The default is 5.
+*   `netshot.log.level = INFO`: sets the global level of logs to send to the file. The default is WARN. The possible values are OFF, ERROR, WARN, INFO, DEBUG, TRACE, ALL. Changing this level might create lots of logs.
+*   `netshot.log.class._ClassName_ = DEBUG`: sets the log level of a specific class ClassName to a custom level. This obviously requires some knowledge of the Netshot internal code.
+*   `netshot.log.audit.file = /var/log/netshot/audit.log`: enables logging of audit-related messages (authentication, authorization) to the given file. Setting the audit level to something like INFO is also required.
+*   `netshot.log.audit.level = INFO`: sets the logging level of audit-related messages.
+*   `netshot.log.syslog1.host = 10.0.16.16`: enables remote logging (syslog) to the specified host. Increment the number, e.g. syslog2, syslog3, etc. to configure several syslog destinations.
+*   `netshot.log.syslog1.facility = LOCAL7`: sets the Syslog facility to use for the syslog server.
 
 #### Database configuration
 
-*   netshot.db.url = jdbc:mysql://server/netshot01: sets the URI to access the Netshot database.
-*   netshot.db.username = user1: sets the username to be used to access the database.
-*   netshot.db.password = pass1: sets the password to be used to access the database.
+*   `netshot.db.url = jdbc:mysql://server/netshot01`: sets the URI to access the Netshot database.
+*   `netshot.db.username = user1`: sets the username to be used to access the database.
+*   `netshot.db.password = pass1`: sets the password to be used to access the database.
 
 #### Embedded HTTP server
 
-*   netshot.http.ssl.keystore.file = /usr/local/netshot/netshot.jks: sets the location of the keystore containing the SSL certificate for the embedded HTTPS server. The default is netshot.jks in the current directory. Netshot can't start without this file.
-*   netshot.http.ssl.keystore.pass = pass2: sets the password of the keystore containing the SSL certificate for the embedded HTTPS server. The default is netshotpass.
-*   netshot.http.baseport = 9443: sets the TCP port of the embedded HTTPS server. The default is 8443.
+*   `netshot.http.ssl.keystore.file = /usr/local/netshot/netshot.jks`: sets the location of the keystore containing the SSL certificate for the embedded HTTPS server. The default is netshot.jks in the current directory. Netshot can't start without this file.
+*   `netshot.http.ssl.keystore.pass = pass2`: sets the password of the keystore containing the SSL certificate for the embedded HTTPS server. The default is netshotpass.
+*   `netshot.http.baseport = 9443`: sets the TCP port of the embedded HTTPS server. The default is 8443.
 
 #### Syslog server
 
 The embedded Syslog server listens for Syslog messages to detect when changes are made on devices.
 
-*   netshot.syslog.port = 1514: sets the UDP port to listen Syslog messages on. The default is 514, which requires root permissions under Linux.
-*   netshot.syslog.disabled = true: disables the embedded Syslog server. It is enabled by default
+*   `netshot.syslog.port = 1514`: sets the UDP port to listen Syslog messages on. The default is 514, which requires root permissions under Linux.
+*   `netshot.syslog.disabled = true`: disables the embedded Syslog server. It is enabled by default
 
 You can choose to make Netshot listen for Syslog on port 1514 (non root user) and use iptables to rewrite the destination port. See the installation guide.
 
@@ -569,37 +569,45 @@ You can choose to make Netshot listen for Syslog on port 1514 (non root user) an
 
 The embedded SNMP trap receiver listens for SNMP traps to detect changes on devices.
 
-*   netshot.snmptrap.port = 1162: sets the UDP port to listen SNMP traps on. The default is 162, which requires root permissions under Linux.
-*   netshot.snmptrap.community = public: sets the SNMP community of the traps sent to Netshot for change detection. The default is "NETSHOT".
-*   netshot.snmptrap.disabled = true: disables the embedded SNMP trap receiver. It is enabled by default
+*   `netshot.snmptrap.port = 1162`: sets the UDP port to listen SNMP traps on. The default is 162, which requires root permissions under Linux.
+*   `netshot.snmptrap.community = public`: sets the SNMP community of the traps sent to Netshot for change detection. The default is "NETSHOT".
+*   `netshot.snmptrap.disabled = true`: disables the embedded SNMP trap receiver. It is enabled by default
 
 You can choose to make Netshot listen for SNMP traps on port 1162 (non root user) and use iptables to rewrite the destination port. See the installation guide.
 
 #### User authentication
 
-*   netshot.aaa.radius1.ip = 1.2.3.4, netshot.aaa.radius1.authport = 1812, netshot.aaa.radius1.secret = MyKey#1: defines the first RADIUS server to be used for user authentication.
+*   `netshot.aaa.radius1.ip = 1.2.3.4`, `netshot.aaa.radius1.authport = 1812`, `netshot.aaa.radius1.secret = MyKey#1`: defines the first RADIUS server to be used for user authentication.
 *   You can define up to 3 RADIUS servers.
-*   netshot.aaa.radius1.timeout = 10: defines the timeout value (in seconds) for the first RADIUS server. The default is 5 seconds.
-*   netshot.aaa.radius.method = mschapv2: sets the RADIUS method to MSCHAPv2 (this is the default). The other options are:
-    *   netshot.aaa.radius.method = pap: PAP.
-    *   netshot.aaa.radius.method = chap: CHAP.
-    *   netshot.aaa.radius.method = eap-md5: EAP-MD5.
-    *   netshot.aaa.radius.method = eap-mschapv2: EAP-MSCHAPv2.
-*   netshot.aaa.maxidletime = 1200: sets the maximum idle time for a logged in user, after which he/she will be disconnected. In seconds. The default is 1800.
+*   `netshot.aaa.radius1.timeout = 10`: defines the timeout value (in seconds) for the first RADIUS server. The default is 5 seconds.
+*   `netshot.aaa.radius.method = mschapv2`: sets the RADIUS method to MSCHAPv2 (this is the default). The other options are:
+    *   `netshot.aaa.radius.method = pap`: PAP.
+    *   `netshot.aaa.radius.method = chap`: CHAP.
+    *   `netshot.aaa.radius.method = eap-md5`: EAP-MD5.
+    *   `netshot.aaa.radius.method = eap-mschapv2`: EAP-MSCHAPv2.
+*   `netshot.aaa.maxidletime = 1200`: sets the maximum idle time for a logged in user, after which he/she will be disconnected. In seconds. The default is 1800.
 
 #### Drivers
 
-*   netshot.drivers.path = /usr/local/netshot/drivers: defines a directory where to look for additional [device driver](devicedrivers) files. By default, Netshot will only use the embedded drivers (in .jar file).
+*   `netshot.drivers.path = /usr/local/netshot/drivers`: defines a directory where to look for additional [device driver](devicedrivers) files. By default, Netshot will only use the embedded drivers (in .jar file).
 
 #### Snapshots
 
-*   netshot.snapshots.dump = /usr/local/netshot/configs: defines a directory where to save device configurations after each snapshot task. By default, no directory is device, so no dump will be done.
-*   netshot.snapshots.auto.interval = 16: sets the time (in minutes) to wait after a change is detected on a device, before starting a snapshot. The default is 10 minutes.
-*   netshot.snapshots.auto.anyip = true: tells Netshot to look at non-management IP addresses to identify a device sending a trap or a Syslog message, when the source IP address of the message is not a known management IP address in Netshot. This feature is disabled by default
+*   `netshot.snapshots.dump = /usr/local/netshot/configs`: defines a directory where to save device configurations after each snapshot task. By default, no directory is device, so no dump will be done.
+*   `netshot.snapshots.auto.interval = 16`: sets the time (in minutes) to wait after a change is detected on a device, before starting a snapshot. The default is 10 minutes.
+*   `netshot.snapshots.auto.anyip = true`: tells Netshot to look at non-management IP addresses to identify a device sending a trap or a Syslog message, when the source IP address of the message is not a known management IP address in Netshot. This feature is disabled by default
 
 #### General
 
-*   netshot.tasks.threadcount = 16: the number of tasks that can be executed concurrently. The default is 10.
+*   `netshot.tasks.threadcount = 16`: the number of tasks that can be executed concurrently. The default is 10.
+
+#### SSH
+
+*   `netshot.cli.ssh.connectiontimeout = 5000`: the maximum time to establish a SSH session with a device (in milliseconds).
+*   `netshot.cli.ssh.kexalgorithms = diffie-hellman-group16-sha512,diffie-hellman-group14-sha256`: a comma-separated list of Key Exchange algorithms for SSH connections to the devices.
+*   `netshot.cli.ssh.hostkeyalgorithms = rsa-sha2-256,rsa-sha2-512,ssh-rsa,ssh-dss,ecdsa-sha2-nistp256`: a comma-separated list of host key algorithms for SSH connections to the devices.
+*   `netshot.cli.ssh.ciphers = aes192-cbc,aes256-gcm@openssh.com`: a comma-separated list of symmetric encryption algorithms for the SSH connections to the devices.
+*   `netshot.cli.ssh.macs = hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com`: a comma-separated list of MAC algorithms for the SSH connections to the devices.
 
 ### Authentication
 
