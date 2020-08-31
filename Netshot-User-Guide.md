@@ -549,6 +549,7 @@ Netshot needs to be restarted after a change to the configuration file so the ne
 *   `netshot.db.url = jdbc:mysql://server/netshot01`: sets the URI to access the Netshot database.
 *   `netshot.db.username = user1`: sets the username to be used to access the database.
 *   `netshot.db.password = pass1`: sets the password to be used to access the database.
+*   `netshot.db.encryptionpassword = netshot`: sets the password used to encrypt sensible data (such as credentials) in the database.
 
 #### Embedded HTTP server
 
@@ -595,14 +596,16 @@ You can choose to make Netshot listen for SNMP traps on port 1162 (non root user
 
 *   `netshot.snapshots.dump = /usr/local/netshot/configs`: defines a directory where to save device configurations after each snapshot task. By default, no directory is device, so no dump will be done.
 *   `netshot.snapshots.auto.interval = 16`: sets the time (in minutes) to wait after a change is detected on a device, before starting a snapshot. The default is 10 minutes.
-*   `netshot.snapshots.auto.anyip = true`: tells Netshot to look at non-management IP addresses to identify a device sending a trap or a Syslog message, when the source IP address of the message is not a known management IP address in Netshot. This feature is disabled by default
+*   `netshot.snapshots.auto.anyip = true`: tells Netshot to look at non-management IP addresses to identify a device sending a trap or a Syslog message, when the source IP address of the message is not a known management IP address in Netshot. This feature is disabled by default.
+*   `netshot.snapshots.binary.path = /var/local/netshot`: defines a directory where to save binary files extracts from devices (for drivers which support this format).
 
 #### General
 
 *   `netshot.tasks.threadcount = 16`: the number of tasks that can be executed concurrently. The default is 10.
 
-#### SSH
+#### CLI, SSH and Telnet
 
+*   `netshot.cli.telnet.connectiontimeout = 5000`: the maximum time to establish a Telnet session with a device (in milliseconds).
 *   `netshot.cli.ssh.connectiontimeout = 5000`: the maximum time to establish a SSH session with a device (in milliseconds).
 *   `netshot.cli.ssh.kexalgorithms = diffie-hellman-group16-sha512,diffie-hellman-group14-sha256`: a comma-separated list of Key Exchange algorithms for SSH connections to the devices.
 *   `netshot.cli.ssh.hostkeyalgorithms = rsa-sha2-256,rsa-sha2-512,ssh-rsa,ssh-dss,ecdsa-sha2-nistp256`: a comma-separated list of host key algorithms for SSH connections to the devices.
