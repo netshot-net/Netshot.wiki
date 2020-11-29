@@ -33,6 +33,7 @@ Netshot needs to be restarted after a change to the configuration file so the ne
 
 #### Embedded HTTP server
 
+*   `netshot.http.ssl.enabled = true`: enables or disables SSL mode (https vs http) of the embedded webserver. The default is true. (Netshot >= 0.15.3)
 *   `netshot.http.ssl.keystore.file = /usr/local/netshot/netshot.jks`: sets the location of the keystore containing the SSL certificate for the embedded HTTPS server. The default is netshot.jks in the current directory. Netshot can't start without this file.
 *   `netshot.http.ssl.keystore.pass = pass2`: sets the password of the keystore containing the SSL certificate for the embedded HTTPS server. The default is netshotpass.
 *   `netshot.http.baseport = 9443`: sets the TCP port of the embedded HTTPS server. The default is 8443.
@@ -67,6 +68,7 @@ You can choose to make Netshot listen for SNMP traps on port 1162 (non root user
     *   `netshot.aaa.radius.method = eap-md5`: EAP-MD5.
     *   `netshot.aaa.radius.method = eap-mschapv2`: EAP-MSCHAPv2.
 *   `netshot.aaa.maxidletime = 1200`: sets the maximum idle time for a logged in user, after which he/she will be disconnected. In seconds. The default is 1800.
+*   `netshot.aaa.local.autocreateadmin = false`: if set to true, automatically create the default user (admin/netshot) on startup when no other user exists. The default is false. (Netshot >= 0.15.3)
 
 #### Drivers
 
