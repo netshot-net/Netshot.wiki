@@ -68,7 +68,6 @@ You can choose to make Netshot listen for SNMP traps on port 1162 (non root user
     *   `netshot.aaa.radius.method = eap-md5`: EAP-MD5.
     *   `netshot.aaa.radius.method = eap-mschapv2`: EAP-MSCHAPv2.
 *   `netshot.aaa.maxidletime = 1200`: sets the maximum idle time for a logged in user, after which he/she will be disconnected. In seconds. The default is 1800.
-*   `netshot.aaa.local.autocreateadmin = false`: if set to true, automatically create the default user (admin/netshot) on startup when no other user exists. The default is false. (Netshot >= 0.15.3)
 
 #### Drivers
 
