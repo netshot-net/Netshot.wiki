@@ -12,6 +12,7 @@ Welcome to the Netshot wiki!
 * [List of supported devices](https://github.com/netfishers-onl/Netshot/tree/master/src/main/resources/drivers)
 * [Snapshot troubleshooting](https://github.com/netfishers-onl/Netshot/wiki/Snapshot-troubleshooting)
 * [Loading an alternative driver into Netshot](https://github.com/netfishers-onl/Netshot/wiki/Loading-an-alternative-driver-into-Netshot)
+* [Using the REST API](https://github.com/netfishers-onl/Netshot/wiki/Using-the-REST-API)
 
 # Developer guides
 * [Compiling Netshot from sources](https://github.com/netfishers-onl/Netshot/wiki/Compiling-Netshot-from-sources)
