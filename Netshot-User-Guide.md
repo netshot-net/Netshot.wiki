@@ -23,7 +23,7 @@ Netshot is available through a Web application GUI.
 
 First you have to authenticate. The [authentication settings](#authentication) must have been defined by the administrator. If nothing has been done since the setup of the database, the default account is netshot/netshot.
 
-![Login box](img/login.png)
+<img src="https://user-images.githubusercontent.com/14115661/103420294-c9568400-4b96-11eb-9a87-a6076880774a.png" width="400"/>
 
 Once logged in, you can start using Netshot. A the top of the page is the main button bar, which allows you to navigate between the sections.
 
@@ -539,6 +539,13 @@ To enable RADIUS authentication, you have to declare the server(s) in the Netsho
 netshot.aaa.radius1.ip = 1.2.3.4 netshot.aaa.radius1.authport = 1812 netshot.aaa.radius1.secret = MyKey#1 netshot.aaa.radius2.ip = 1.2.3.5 netshot.aaa.radius2.authport = 1812 netshot.aaa.radius2.secret = MyKey#1
 
 See the [configuration section](https://github.com/netfishers-onl/Netshot/wiki/Config-file-(netshot.conf)-reference) for more details.
+
+### API tokens
+
+API tokens can be used to interact easily with Netshot embedded REST API.
+Generate a new API token by clicking _Add_. Copy the key immediately as it won't be available for reading once created. Choose the right permission level (same levels as for normal users). The description is used only to easily identify the tokens in the list.
+
+See the [note on using the API](https://github.com/netfishers-onl/Netshot/wiki/Using-the-REST-API) for help on how to use the API once the token is created. 
 
 ### Device domains
 
