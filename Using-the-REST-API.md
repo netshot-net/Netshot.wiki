@@ -26,7 +26,7 @@ The list of endpoints can be retrieved from a running Netshot server via [https:
 
 Starting with Netshot 0.16, API tokens can be generated from the _Admin_ page. The token must be copied immediately as it cannot be retrieved once stored.
 
-![image](https://user-images.githubusercontent.com/14115661/103419345-f2751580-4b92-11eb-84b4-d406ed893d8c.png)
+<img src="https://user-images.githubusercontent.com/14115661/103419345-f2751580-4b92-11eb-84b4-d406ed893d8c.png" width="400"/>
 
 To use the token, pass it as `X-Netshot-API-Token` header in the requests -- this obsoletes session-based (Cookie-based) user authentication for REST calls from scripts.
 
@@ -45,7 +45,7 @@ Note down the authentication cookie (`JSESSIONID=[the ID]`), then use it in subs
 `$ curl -v -X DELETE -H "Accept: application/json" -H "Cookie: JSESSIONID=[the ID]" https://[server:port]/api/user/0`
 
 
-# Full Example
+# Example
 
 Here is a very quick example on how to start a scanning task. Let's use cURL to pass the REST commands, from the Linux command line -- in real life the same REST commands would probably be initiated from a Python or Perl script. We're going to ask Netshot to scan the subnet 10.16.16.0/24 in order to discover network devices. That's the programmatic equivalent to the _Scan subnet(s) for devices_ option in the _Add device..._ menu within the Netshot web UI.
 
