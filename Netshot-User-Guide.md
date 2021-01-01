@@ -169,7 +169,7 @@ The _Diagnostics_ tab of the device view displays the current diagnostic results
 
 The diagnostics themselves must be defined in the [Diagnostics](#diagnostics) main page.
 
-<img src="https://user-images.githubusercontent.com/14115661/103447737-84fadf00-4c8f-11eb-9555-2d8de70c6e98.png" width="400"/>
+<img src="https://user-images.githubusercontent.com/14115661/103447787-0a7e8f00-4c90-11eb-888d-c950b11afcbf.png" />
 
 *   The _Name_ column displays the name of the diagnostic.
 *   The _Value_ column displays the last collected value of the given diagnostic.
@@ -284,7 +284,7 @@ router1#show version Cisco IOS XE Software(...) router1 uptime is 2 days, 23 hou
 
 Thus the following diagnostic may be added to execute the command and exact the interesting part:
 
-![A simple diagnostic example](img/diagnostics_simple_example.png)
+<img src="https://user-images.githubusercontent.com/14115661/103447737-84fadf00-4c8f-11eb-9555-2d8de70c6e98.png" width="400"/>
 
 Note the (?s) modifier in the regular expression: this will make .\* match all the lines before and after the interesting line, to remove them all.
 
