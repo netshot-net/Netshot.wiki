@@ -169,7 +169,7 @@ The _Diagnostics_ tab of the device view displays the current diagnostic results
 
 The diagnostics themselves must be defined in the [Diagnostics](#diagnostics) main page.
 
-![Device diagnostic results](img/device_diagnostics.png)
+<img src="https://user-images.githubusercontent.com/14115661/103447737-84fadf00-4c8f-11eb-9555-2d8de70c6e98.png" width="400"/>
 
 *   The _Name_ column displays the name of the diagnostic.
 *   The _Value_ column displays the last collected value of the given diagnostic.
