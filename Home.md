@@ -13,6 +13,7 @@ Welcome to the Netshot wiki!
 * [Snapshot troubleshooting](https://github.com/netfishers-onl/Netshot/wiki/Snapshot-troubleshooting)
 * [Loading an alternative driver into Netshot](https://github.com/netfishers-onl/Netshot/wiki/Loading-an-alternative-driver-into-Netshot)
 * [Using the REST API](https://github.com/netfishers-onl/Netshot/wiki/Using-the-REST-API)
+* [Web Hooks](https://github.com/netfishers-onl/Netshot/wiki/Web-hooks)
 
 # Developer guides
 * [Compiling Netshot from sources](https://github.com/netfishers-onl/Netshot/wiki/Compiling-Netshot-from-sources)
