@@ -92,7 +92,7 @@ You can delete a group, by clicking on the _ad hoc_ button. Any associated polic
 
 Click on a device in the left-hand side list to display it.
 
-<img src="https://user-images.githubusercontent.com/14115661/105580411-7a160480-5d8c-11eb-9e22-e515a4a76323.png" alt="Device general information" width="600" />
+<img src="https://user-images.githubusercontent.com/14115661/105588710-e21b1980-5d91-11eb-8fb3-a478f330bab5.png" alt="Device general information" width="600" />
 
 The _General_ tab gives the following information:
 
