@@ -23,7 +23,7 @@ Netshot is available through a Web application GUI.
 
 First you have to authenticate. The [authentication settings](#authentication) must have been defined by the administrator. If nothing has been done since the setup of the database, the default account is netshot/netshot.
 
-<img src="https://user-images.githubusercontent.com/14115661/103420294-c9568400-4b96-11eb-9a87-a6076880774a.png" width="400"/>
+<img src="https://user-images.githubusercontent.com/14115661/103420294-c9568400-4b96-11eb-9a87-a6076880774a.png" width="400" alt="Login"/>
 
 Once logged in, you can start using Netshot. A the top of the page is the main button bar, which allows you to navigate between the sections.
 
@@ -92,7 +92,7 @@ You can delete a group, by clicking on the _ad hoc_ button. Any associated polic
 
 Click on a device in the left-hand side list to display it.
 
-![Device general information](img/device_general.png)
+<img src="https://user-images.githubusercontent.com/14115661/105580411-7a160480-5d8c-11eb-9e22-e515a4a76323.png" alt="Device general information" width="600" />
 
 The _General_ tab gives the following information:
 
@@ -118,13 +118,13 @@ The _Interfaces_ and _Modules_ tabs are populated by the device driver during sn
 
 The _Configurations_ tab gives the history of configurations of the device.
 
-![Configuration changes](img/device_config_changes.png)
+![image](https://user-images.githubusercontent.com/14115661/105580209-50a8a900-5d8b-11eb-98b2-818b8ee21b3c.png)
 
 Which items are contained by a configuration is defined by the device driver. Any information that may change over the time, and which changes are important to track should be stored there.
 
 Click on a date to see the content of the configuration. Click on the _Compare_ button to display the differences between two successive configurations, in a new window (ensure your browser is not blocking popups). Items of the configuration defined as _comparable_ in the device driver are automatically compared and differences are displayed. You can navigate through successive changes by using the _Previous_ and _Next_ buttons at the top of the window. You can also compare two non-successive configurations: drag and drop the date of the two configuration entries onto the _Drop to Diff_ targets on the right-hand side of the panel. Then click on the _Compare_ button that should have appeared.
 
-![Differences between two configurations](img/device_config_diff.png)
+<img src="https://user-images.githubusercontent.com/14115661/105580327-ff4ce980-5d8b-11eb-8f74-3c388977ade9.png" width="600" alt="Differences between two configurations" />
 
 Long text configuration items, like full running configuration of a Cisco IOS device, can be displayed in a new window by clicking on the _View_ link, or can be directly downloaded as a file by using the _Download_ link.
 
@@ -153,14 +153,14 @@ During a snapshot task, Netshot connects to the device (either by SSH or Telnet,
 
 Once connected to the device, Netshot delegates all the snapshot work to the driver.
 
-![Scheduling a device snapshot](img/device_takesnapshot.png)
+<img src="https://user-images.githubusercontent.com/14115661/105580487-edb81180-5d8c-11eb-89e7-2c808ace1749.png" alt="Scheduling a device snapshot" width="400"/>
 
 *   To force a snapshot, click on the _Snapshot_ button in the device view toolbar.
 *   As with any other [task](#tasks), you can schedule repeating snapshots.
 *   You can also schedule or run snapshots onto groups of devices. To do so, click on the _Schedule task..._ button in the main application toolbar.
 *   If the device supports the sending of specific SNMP traps or syslog messages whenever its configuration changes, and assuming the driver supports it too, then Netshot can detect the change and will schedule a snapshot to be automatically taken a few minutes later. The requirements:
     *   The device must be configured to send traps or syslog messages to Netshot.
-    *   The [SNMP trap receiver](#snmptrapreceiver) or the [Syslog server](#syslogserver)must be enabled in Netshot.
+    *   The [SNMP trap receiver](#snmptrapreceiver) or the [Syslog server](#syslogserver) must be enabled in Netshot.
 
 Device diagnostics
 ------------------
@@ -169,7 +169,7 @@ The _Diagnostics_ tab of the device view displays the current diagnostic results
 
 The diagnostics themselves must be defined in the [Diagnostics](#diagnostics) main page.
 
-<img src="https://user-images.githubusercontent.com/14115661/103447787-0a7e8f00-4c90-11eb-888d-c950b11afcbf.png" />
+<img src="https://user-images.githubusercontent.com/14115661/103447787-0a7e8f00-4c90-11eb-888d-c950b11afcbf.png" alt="Diagnostic tab" width="600" />
 
 *   The _Name_ column displays the name of the diagnostic.
 *   The _Value_ column displays the last collected value of the given diagnostic.
@@ -182,7 +182,7 @@ A _Run diagnostics_ task is by default automatically scheduled after snapshot ta
 
 The _Compliance_ tab of the device view gives the compliance status of the device. The policies are defined in the [Compliance](#compliance) main page.
 
-![Device compliance](img/device_compliance.png)
+<img src="https://user-images.githubusercontent.com/14115661/105580434-a92c7600-5d8c-11eb-832b-60c730f4c079.png" alt="Device compliance" width="600" />
 
 There are several compliance parts:
 
@@ -200,7 +200,7 @@ In the _Taks_ tab of the device view, you can see the last tasks related to the 
 
 You can select multiple devices in the device list on the left:
 
-![Selecting multiple devices](img/device_multiple.png)
+<img src="https://user-images.githubusercontent.com/14115661/105580390-62d71700-5d8c-11eb-9037-bbc216388098.png" alt="Selecting multiple devices" width="600" />
 
 *   Select a first device, then press the Shift key while clicking on a second device to select all devices between these two ones.
 *   Select a first device, then press the Ctrl key while clicking on a second device to select just these two devices.
@@ -218,7 +218,8 @@ Device scripts allows you to program commands to be sent to a device or a set of
 
 To run a script over a device, click on the _Run script_ icon in the device toolbar.
 
-![Running a script](img/device_runscript.png)
+<img src="https://user-images.githubusercontent.com/14115661/105580264-a67d5100-5d8b-11eb-825b-9aed302f8c8b.png" width="400" alt="Login"/>
+
 
 Running scripts requires _read-write & device commands_ permissions. Obviously, you have to be very cautious with the commands you run over your network devices. Netshot won't check anything, it will simply execute what you write, even if this breaks the target device.
 
@@ -386,7 +387,7 @@ There are two types of rules: text-based (or regular expression) rules and scrip
 
 Text-based rules just check that a specific attribute of the device (most of the time, the running configuration) matches some text, or a regular expression.
 
-![Text-based rules](img/compliance_textrule.png)
+<img src="https://user-images.githubusercontent.com/14115661/105580550-44255000-5d8d-11eb-885f-37a76f387990.png" alt="Text-based rule" width="450"/>
 
 *   Select the type of device (the driver). For devices of another type, the result of the rule checking will be NOTAPPLICABLE.
 *   Select the field to check. This depends on the selected type of device.
@@ -465,7 +466,7 @@ The _Reports_ section gives an overview of the network status by aggregating dat
 
 The _Configuration changes_ report shows the configuration changes detected by Netshot over the last hours or days, or on a precise day.
 
-![Configuration changes](img/report_changes.png)
+<img src="https://user-images.githubusercontent.com/14115661/105580209-50a8a900-5d8b-11eb-98b2-818b8ee21b3c.png" width="400" alt="Configuration changes"/>
 
 Note that the change date/time is the moment when Netshot took the snapshot, not the precise time of the change itself. Even if the snapshot was automatically taken after a detection of the change, it occurred several minutes after the actual change. Also, if several changes were made to the configuration of the devices within a few minutes, Netshot probably saw a single change only.
 
@@ -575,6 +576,12 @@ When adding a device to Netshot, the available credential sets will be tried in 
 The Admin page lets the administrator dynamically reload the [Javascript driver files](#devicedrivers).
 
 By clicking on the _Reload the drivers_ button, the driver files will be scanned and reloaded, so any change made to them will be taken into account by Netshot.
+
+### Web Hooks
+
+With Web Hooks, Netshot will trigger HTTP POST calls upon specific events, such as the end of a snapshot task.
+
+See also [dedicated page on Web Hooks](https://github.com/netfishers-onl/Netshot/wiki/Web-hooks).
 
 Device drivers
 --------------
