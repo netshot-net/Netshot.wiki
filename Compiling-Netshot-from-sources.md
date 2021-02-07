@@ -7,17 +7,18 @@ You need:
 
 # Instructions
 
-`$ git clone https://github.com/netfishers-onl/Netshot.git`
-
-`$ cd netshot`
-
-`$ mvn clean`
-
-`$ mvn package`
+```
+$ git clone https://github.com/netfishers-onl/Netshot.git
+$ cd netshot
+$ mvn clean
+$ mvn package
+```
 
 The resulting JAR, `netshot.jar` should be found under `target` folder.
 
 # Check CVE alerts
 
-`$ mvn verify`
+```
+$ mvn verify
+```
 
