@@ -122,4 +122,14 @@ In the DB, sensitive information such as device access CLI accounts and SNMP com
 
 For production servers, it is highly recommended to schedule automatic backups of the DB and of the binary snapshot folder (`/var/local/netshot` by default). You might also want to back up the Sensitive information password (see above) in a different place.
 
+**10. Optional - UDP port translation**
 
+If you want Netshot to detect changes from Syslog and/or SNMP messages sent by
+the devices, you can translate the UDP ports using iptables:
+
+```
+# For ifup-based systems:
+$ sudo cp ifup-netshot /etc/network/if-up.d/netshot
+$ sudo chown root:root /etc/network/if-up.d/netshot
+$ sudo chmod +x /etc/network/if-up.d/netshot
+```
