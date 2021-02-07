@@ -15,6 +15,8 @@ Welcome to the Netshot wiki!
 * [Loading an alternative driver into Netshot](https://github.com/netfishers-onl/Netshot/wiki/Loading-an-alternative-driver-into-Netshot)
 * [Using the REST API](https://github.com/netfishers-onl/Netshot/wiki/Using-the-REST-API)
 * [Web Hooks](https://github.com/netfishers-onl/Netshot/wiki/Web-hooks)
+* Compliance rule examples:
+  * [Enforcing IS-IS NET](https://github.com/netfishers-onl/Netshot/wiki/Compliance-script-example---Enforcing-IS-IS-NET)
 
 # Developer guides
 * [Compiling Netshot from sources](https://github.com/netfishers-onl/Netshot/wiki/Compiling-Netshot-from-sources)
