@@ -1,0 +1,125 @@
+**1. Database server**
+
+Install the database engine:
+
+```
+$ sudo apt-get install postgresql
+# OR
+$ sudo yum install postgresql12-server postgresql12`
+# or any other way depending on your package manager
+```
+
+Create database and user for Netshot:
+
+```
+$ sudo -u postgres psql
+# CREATE USER netshot WITH ENCRYPTED PASSWORD 'netshot';
+# CREATE DATABASE netshot01 WITH OWNER 'netshot' ENCODING 'UTF8' TEMPLATE template0;
+# \q
+```
+
+Note: Please see the Security customization section below in regards to the database access password. 
+
+
+**2. Install GraalVM JRE**
+
+Netshot requires the [GraalVM](https://www.graalvm.org) JRE (in order to run Javascript and Python scripts).
+
+```
+$ wget https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-21.0.0/graalvm-ce-java11-linux-amd64-21.0.0.tar.gz
+$ tar xvzf graalvm-ce-java11-linux-amd64-21.0.0.tar.gz
+$ sudo mv graalvm-ce-java11-linux-amd64-21.0.0/ /usr/lib/jvm/
+$ sudo ln -sfn /usr/lib/jvm/graalvm-ce-java11-linux-amd64-21.0.0 /usr/lib/jvm/graalvm
+$ sudo update-alternatives --install /usr/bin/java java /usr/lib/jvm/graalvm/bin/java 92100
+# OR
+$ alternatives --install /usr/bin/java java /usr/lib/jvm/graalvm/bin/java 92100
+```
+
+Check that `java` now points to GraalVM JRE:
+
+```
+$ java -version 2>&1 | grep Environment | grep GraalVM
+```
+
+It should return something like:
+
+`OpenJDK Runtime Environment GraalVM CE 21.0.0 (build 11.0.10+8-jvmci-21.0-b06)`
+
+
+**3. Add a dedicated system user**
+
+```
+$ sudo adduser --system --home /usr/local/netshot --disabled-password --disabled-login netshot
+```
+
+**4. Create the SSL certificate**
+
+This certificate will be used by the embedded http server. Please see the Security customization section below for more information.
+
+```
+$ /usr/lib/jvm/graalvm/keytool -genkey -keyalg RSA -alias selfsigned -keystore netshot.pfx -storepass password -validity 820 -keysize 4096 -storetype pkcs12 -ext san=dns:localhost -dname "CN=localhost, OU=Netshot, O=Netshot, L=A, ST=OCC, C=FR" -ext KeyUsage=nonRepudiation,digitalSignature,keyEncipherment -ext ExtendedKeyUsage=serverAuth
+```
+
+Press Enter when asked for a password (we don't use an additional password to protect the key in the keystore).
+
+```
+$ sudo mv netshot.pfx /usr/local/netshot
+$ sudo chmod o-r /usr/local/netshot
+```
+
+**5. Download and install Netshot**
+
+* Select your version on the [Release page](https://github.com/netfishers-onl/Netshot/releases).
+* Download that file onto your Ubuntu server and unzip (replace X.Y.Z with the actual version, e.g. 0.16.0):
+
+```
+$ NETSHOT_VERSION="X.Y.Z"
+$ mkdir netshot_${NETSHOT_VERSION} && cd netshot_${NETSHOT_VERSION}
+$ wget https://github.com/netfishers-onl/Netshot/releases/download/v${NETSHOT_VERSION}/netshot_${NETSHOT_VERSION}.zip
+$ unzip netshot_${NETSHOT_VERSION}.zip
+$ sudo cp netshot.jar /usr/local/netshot
+$ sudo mkdir /usr/local/netshot/drivers
+$ sudo chown -R netshot /usr/local/netshot
+$ sudo mkdir /var/log/netshot
+$ sudo chown -R netshot /var/log/netshot
+$ sudo cp netshot.conf /etc/netshot.conf
+$ sudo chown netshot /etc/netshot.conf
+$ sudo chmod 400 /etc/netshot.conf
+$ sudo cp systemd-netshot /etc/systemd/system/netshot.service
+$ sudo systemctl enable netshot.service
+```
+
+
+**8. Start Netshot service**
+
+```
+$ sudo systemctl start netshot
+```
+
+
+
+**9. Security customizations**
+
+***SSL certificate***
+
+For production purpose it is recommended to request and install a certificate approved by an authority you trust, and to use a strong password to protect the keystore (see `netshot.http.ssl.keystore.pass` line in netshot.conf).
+
+***Reverse proxy***
+
+Another option is to run Netshot behind a reverse proxy, such as NGINX.
+
+In this case, if the reverse proxy and Netshot are located on the same machine, it *might* be (arguably) acceptable to run non-SSL http between the reverse proxy and Netshot. Use `netshot.http.ssl.enabled = false` in netshot.conf for this purpose.
+
+***Database access password***
+
+It is highly recommended to set up another password than the default 'password' to access the Netshot DB. Use `netshot.db.password` option in netshot.conf to change the password.
+
+***Sensitive information password***
+
+In the DB, sensitive information such as device access CLI accounts and SNMP communities are encrypted using a password. Is is recommended to change this password: please see option `netshot.db.encryptionpassword` in netshot.conf.
+
+***Database backup***
+
+For production servers, it is highly recommended to schedule automatic backups of the DB and of the binary snapshot folder (`/var/local/netshot` by default). You might also want to back up the Sensitive information password (see above) in a different place.
+
+
