@@ -124,8 +124,9 @@ For production servers, it is highly recommended to schedule automatic backups o
 
 **10. Optional - UDP port translation**
 
-If you want Netshot to detect changes from Syslog and/or SNMP messages sent by
-the devices, you can translate the UDP ports using iptables:
+By default, Netshot runs as a non-root user, and listens to non-privileged ports UDP/1162 (for SNMP traps) and UDP/1514 (for Syslog messages) instead of (respectively) UDP/162 and UDP/514.
+
+If you want Netshot to detect changes from Syslog and/or SNMP messages sent by the devices without changing the default target ports on devices, you can translate the UDP ports using iptables:
 
 ```
 # For ifup-based systems:
