@@ -105,7 +105,10 @@ $ sudo systemctl enable netshot.service
 $ sudo systemctl start netshot
 ```
 
-
+Now you should be able to access Netshot with a browser, on
+[https://localhost:8443/](https://localhost:8443/) on the machine itself.
+Use the account _admin_ (password _netshot_) for the initial login (then you can
+create the real users in the Admin section).
 
 **9. Security customizations**
 
