@@ -5,7 +5,7 @@ Install the database engine:
 ```
 $ sudo apt-get install postgresql
 # OR
-$ sudo yum install postgresql12-server postgresql12`
+$ sudo yum install postgresql12-server postgresql12
 # or any other way depending on your package manager
 ```
 
@@ -28,8 +28,9 @@ Netshot requires the [GraalVM](https://www.graalvm.org) JRE (in order to run Jav
 ```
 $ wget https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-21.0.0/graalvm-ce-java11-linux-amd64-21.0.0.tar.gz
 $ tar xvzf graalvm-ce-java11-linux-amd64-21.0.0.tar.gz
-$ sudo mv graalvm-ce-java11-linux-amd64-21.0.0/ /usr/lib/jvm/
-$ sudo ln -sfn /usr/lib/jvm/graalvm-ce-java11-linux-amd64-21.0.0 /usr/lib/jvm/graalvm
+$ sudo mkdir /usr/lib/jvm
+$ sudo mv graalvm-ce-java11-21.0.0 /usr/lib/jvm/
+$ sudo ln -sfn /usr/lib/jvm/graalvm-ce-java11-21.0.0 /usr/lib/jvm/graalvm
 $ sudo update-alternatives --install /usr/bin/java java /usr/lib/jvm/graalvm/bin/java 92100
 # OR
 $ alternatives --install /usr/bin/java java /usr/lib/jvm/graalvm/bin/java 92100
@@ -45,11 +46,18 @@ It should return something like:
 
 `OpenJDK Runtime Environment GraalVM CE 21.0.0 (build 11.0.10+8-jvmci-21.0-b06)`
 
+Install the Python language from GraalVM:
+
+```
+/usr/lib/jvm/graalvm/bin/gu install python
+```
 
 **3. Add a dedicated system user**
 
 ```
 $ sudo adduser --system --home /usr/local/netshot --disabled-password --disabled-login netshot
+# OR
+$ sudo useradd --system -k /dev/null --create-home --home /usr/local/netshot -s /bin/false netshot
 ```
 
 **4. Create the SSL certificate**
@@ -57,14 +65,13 @@ $ sudo adduser --system --home /usr/local/netshot --disabled-password --disabled
 This certificate will be used by the embedded http server. Please see the Security customization section below for more information.
 
 ```
-$ /usr/lib/jvm/graalvm/keytool -genkey -keyalg RSA -alias selfsigned -keystore netshot.pfx -storepass password -validity 820 -keysize 4096 -storetype pkcs12 -ext san=dns:localhost -dname "CN=localhost, OU=Netshot, O=Netshot, L=A, ST=OCC, C=FR" -ext KeyUsage=nonRepudiation,digitalSignature,keyEncipherment -ext ExtendedKeyUsage=serverAuth
+$ /usr/lib/jvm/graalvm/bin/keytool -genkey -keyalg RSA -alias selfsigned -keystore /usr/local/netshot/netshot.pfx -storepass password -validity 820 -keysize 4096 -storetype pkcs12 -ext san=dns:localhost -dname "CN=localhost, OU=Netshot, O=Netshot, L=A, ST=OCC, C=FR" -ext KeyUsage=nonRepudiation,digitalSignature,keyEncipherment -ext ExtendedKeyUsage=serverAuth
 ```
 
 Press Enter when asked for a password (we don't use an additional password to protect the key in the keystore).
 
 ```
-$ sudo mv netshot.pfx /usr/local/netshot
-$ sudo chmod o-r /usr/local/netshot
+$ sudo chmod o-r /usr/local/netshot/netshot.pfx
 ```
 
 **5. Download and install Netshot**
@@ -80,6 +87,8 @@ $ unzip netshot_${NETSHOT_VERSION}.zip
 $ sudo cp netshot.jar /usr/local/netshot
 $ sudo mkdir /usr/local/netshot/drivers
 $ sudo chown -R netshot /usr/local/netshot
+$ sudo mkdir /var/local/netshot
+$ sudo chown -R netshot /var/local/netshot
 $ sudo mkdir /var/log/netshot
 $ sudo chown -R netshot /var/log/netshot
 $ sudo cp netshot.conf /etc/netshot.conf
