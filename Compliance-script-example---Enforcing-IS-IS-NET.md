@@ -13,7 +13,7 @@ This is not a simple policy, so a script-based rule will be required to achieve 
 
 Here is how you can write it:
 
-```
+```js
 function check(device) {
     // Get the type of device and ensure it starts with IOS, otherwise the script doesn't apply
     var type = device.get('type');
