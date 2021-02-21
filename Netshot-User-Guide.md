@@ -537,7 +537,14 @@ To enable local authentication, simply create _local_ accounts in the Admin page
 
 To enable RADIUS authentication, you have to declare the server(s) in the Netshot configuration file. You can have up to 3 servers. They will be tried one by one until one responds. For instance:
 
-netshot.aaa.radius1.ip = 1.2.3.4 netshot.aaa.radius1.authport = 1812 netshot.aaa.radius1.secret = MyKey#1 netshot.aaa.radius2.ip = 1.2.3.5 netshot.aaa.radius2.authport = 1812 netshot.aaa.radius2.secret = MyKey#1
+```
+netshot.aaa.radius1.ip = 1.2.3.4
+netshot.aaa.radius1.authport = 1812
+netshot.aaa.radius1.secret = MyKey#1
+netshot.aaa.radius2.ip = 1.2.3.5
+netshot.aaa.radius2.authport = 1812
+netshot.aaa.radius2.secret = MyKey#1
+```
 
 See the [configuration section](https://github.com/netfishers-onl/Netshot/wiki/Config-file-(netshot.conf)-reference) for more details.
 
