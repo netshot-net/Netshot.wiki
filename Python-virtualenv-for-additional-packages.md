@@ -11,4 +11,13 @@ pip3 install [some package].whl
 
 Add the following line to `netshot.conf`:
 
+```
 netshot.python.virtualenv = /usr/local/netshot/python/venv
+```
+
+In your compliance script, you can import the installed package:
+
+```
+import site
+import ...
+```
