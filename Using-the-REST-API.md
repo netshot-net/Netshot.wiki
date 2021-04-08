@@ -36,13 +36,19 @@ This is the legacy method. Call (POST) `/api/user` with username and password to
 
 Example with cUrl:
 
-`$ curl -v -X POST -H "Content-Type: application/json" -H "Accept: application/json" -d '{ "username": "script", "password": "automation" }' https://[server:port]/api/user`
+```
+$ curl -v -X POST -H "Content-Type: application/json" -H "Accept: application/json" -d '{ "username": "script", "password": "automation" }' https://[server:port]/api/user
+```
 
 Note down the authentication cookie (`JSESSIONID=[the ID]`), then use it in subsequent calls:
 
-`$ curl -v -X POST -H "Content-Type: application/json" -H "Accept: application/json" -H "Cookie: JSESSIONID=[the ID]" -d '...' https://[server:port]/api/...`
+```
+$ curl -v -X POST -H "Content-Type: application/json" -H "Accept: application/json" -H "Cookie: JSESSIONID=[the ID]" -d '...' https://[server:port]/api/...
+```
 
-`$ curl -v -X DELETE -H "Accept: application/json" -H "Cookie: JSESSIONID=[the ID]" https://[server:port]/api/user/0`
+```
+$ curl -v -X DELETE -H "Accept: application/json" -H "Cookie: JSESSIONID=[the ID]" https://[server:port]/api/user/0
+```
 
 
 # Example
@@ -53,7 +59,9 @@ Ensure you have **generated a token for the API** (_Admin_ page, _API Tokens_ se
 
 **Schedule the scan task**, to run immediately:
 
-`$ curl -v -X POST -H "Content-Type: application/json" -H "Accept: application/json" -H "X-Netshot-API-Token: [Token just generated]" -d '{ "type": "ScanSubnetsTask", "domain": "1", "subnets": "10.16.16.0/24" }' https://${netshotserver}/api/tasks`
+```
+$ curl -v -X POST -H "Content-Type: application/json" -H "Accept: application/json" -H "X-Netshot-API-Token: [Token just generated]" -d '{ "type": "ScanSubnetsTask", "domain": "1", "subnets": "10.16.16.0/24" }' https://${netshotserver}/api/tasks
+```
 
 Netshot should start scanning the devices in the provided subnet, using the SNMP credentials it knows about. Any new device will be added to the DB and further discovered (configuration snapshot, compliance check, etc.).
 
