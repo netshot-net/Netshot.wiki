@@ -59,6 +59,7 @@ You can choose to make Netshot listen for SNMP traps on port 1162 (non root user
 
 #### User authentication
 
+RADIUS authentication:
 *   `netshot.aaa.radius1.ip = 1.2.3.4`, `netshot.aaa.radius1.authport = 1812`, `netshot.aaa.radius1.secret = MyKey#1`: defines the first RADIUS server to be used for user authentication.
 *   You can define up to 3 RADIUS servers.
 *   `netshot.aaa.radius1.timeout = 10`: defines the timeout value (in seconds) for the first RADIUS server. The default is 5 seconds.
@@ -67,6 +68,19 @@ You can choose to make Netshot listen for SNMP traps on port 1162 (non root user
     *   `netshot.aaa.radius.method = chap`: CHAP.
     *   `netshot.aaa.radius.method = eap-md5`: EAP-MD5.
     *   `netshot.aaa.radius.method = eap-mschapv2`: EAP-MSCHAPv2.
+
+TACACS+ authentication:
+*   `netshot.aaa.tacacs1.ip = 1.2.3.4`, `netshot.aaa.tacacs1.port = 49`, `netshot.aaa.tacacs1.secret = MyKey#1`: defines the first TACACS+ server to be used for user authentication.
+*   You can define up to 3 TACACS+ servers.
+*   `netshot.aaa.tacacs1.timeout = 5`: defines the timeout value (in seconds) for TACACS+ requests. The default is 5 seconds.
+*   `netshot.aaa.tacacs.method = ascii`: sets the TACACS+ inner method. Other options are `chap` and `pap`.
+*   `netshot.aaa.tacacs.accounting = true`: enables TACACS+ accounting (all write requests will be logged as TACACS+ accounting messages).
+*   `netshot.aaa.tacacs.role.attributename = role`: defines the name of the attribute (returned by the TACACS+ server) which contains the role for Netshot user.
+*   `netshot.aaa.tacacs.role.adminlevelrole = admin`: name of the role as returned by the TACACS+ server which would assign admin level to the user.
+*   `netshot.aaa.tacacs.role.executereadwriterole = execute-read-write`: name of the role as returned by the TACACS+ server which would assign execute/read/write level to the user.
+*   `netshot.aaa.tacacs.role.readwritelevelrole = read-write`: name of the role as returned by the TACACS+ server which would assign read/write level to the user.
+
+Other:
 *   `netshot.aaa.maxidletime = 1200`: sets the maximum idle time for a logged in user, after which he/she will be disconnected. In seconds. The default is 1800.
 
 #### Drivers
