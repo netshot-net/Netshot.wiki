@@ -11,6 +11,7 @@ Welcome to the Netshot wiki!
 # User guides
 * **[The main User Guide is here](https://github.com/netfishers-onl/Netshot/wiki/Netshot-User-Guide)**
 * [List of supported devices](https://github.com/netfishers-onl/Netshot/tree/master/src/main/resources/drivers)
+* [Config file (netshot.conf) reference](https://github.com/netfishers-onl/Netshot/wiki/Config-file-(netshot.conf)-reference)
 * [Snapshot troubleshooting](https://github.com/netfishers-onl/Netshot/wiki/Snapshot-troubleshooting)
 * [Loading an alternative driver into Netshot](https://github.com/netfishers-onl/Netshot/wiki/Loading-an-alternative-driver-into-Netshot)
 * [Using the REST API](https://github.com/netfishers-onl/Netshot/wiki/Using-the-REST-API)
