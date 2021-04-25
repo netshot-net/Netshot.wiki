@@ -524,9 +524,9 @@ See [dedicated page](https://github.com/netfishers-onl/Netshot/wiki/Config-file-
 
 ### Authentication
 
-Netshot supports both local and remote accounts. Local means the authentication process stays local to Netshot (the user is stored in the local database) while remote means that authentication is delegated to a RADIUS server.
+Netshot supports both local and remote accounts. Local means the authentication process stays local to Netshot (the user is stored in the local database) while remote means that authentication is delegated to a RADIUS or a TACACS+ server.
 
-When an user tries to log into Netshot, Netshot first looks for a _local_ account in the database. If the local account exists, it checks the password and accepts or denies the user based on that, with the assigned permission level. If the local account doesn't exist, and at least one RADIUS server is configured, Netshot will try a RADIUS challenge. If RADIUS fails, then the user is rejected. If it succeeds, the user is allowed as visitor by default. If the RADIUS response contains a Service-Type attribute equals to _AdministrativeUser_ (well known value), then the user is allowed as admin. If the Service-Type attributes equals to _OutboundUser_ then the user gets read-write and device command permissions. If the Service-Type attribute equals to _NASPromptUser_ then the user gets read-write permissions. However if the user exists in the database as _remote_ user, and has been successfully authenticated by RADIUS, then the permission level locally assigned to the account will override the RADIUS-provided level.
+When an user tries to log into Netshot, Netshot first looks for a _local_ account in the database. If the local account exists, it checks the password and accepts or denies the user based on that, with the assigned permission level. If the local account doesn't exist, and at least one RADIUS (or a TACACS+) server is configured, Netshot will try a RADIUS/TACACS+ challenge. If RADIUS/TACACS+ fails, then the user is rejected. If it succeeds, the user is allowed as visitor by default. If the RADIUS response contains a Service-Type attribute equals to _AdministrativeUser_ (well known value), then the user is allowed as admin. If the Service-Type attributes equals to _OutboundUser_ then the user gets read-write and device command permissions. If the Service-Type attribute equals to _NASPromptUser_ then the user gets read-write permissions. However if the user exists in the database as _remote_ user, and has been successfully authenticated by RADIUS, then the permission level locally assigned to the account will override the RADIUS-provided level. For TACACS+, the `role` attribute is checked against known values: `admin`, `execute-read-write`, `read-write` (this can be customized further in the config file).
 
 To enable local authentication, simply create _local_ accounts in the Admin page.
 
@@ -545,6 +545,17 @@ netshot.aaa.radius2.ip = 1.2.3.5
 netshot.aaa.radius2.authport = 1812
 netshot.aaa.radius2.secret = MyKey#1
 ```
+
+To enable TACACS+ authentication, similarly, you declare the server(s) in the Netshot configuration file. For instance:
+```
+netshot.aaa.tacacs1.ip = 1.2.3.4
+netshot.aaa.tacacs1.authport = 1812
+netshot.aaa.tacacs1.secret = MyKey#1
+netshot.aaa.tacacs2.ip = 1.2.3.5
+netshot.aaa.tacacs2.authport = 1812
+netshot.aaa.tacacs2.secret = MyKey#1
+```
+
 
 See the [configuration section](https://github.com/netfishers-onl/Netshot/wiki/Config-file-(netshot.conf)-reference) for more details.
 
