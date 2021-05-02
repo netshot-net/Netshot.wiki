@@ -12,28 +12,38 @@ $ sudo yum install postgresql12-server postgresql12
 Create database and user for Netshot:
 
 ```
+$ sudo /usr/pgsql-12/bin/postgresql-12-setup initdb # For RHEL/CentOS
 $ sudo -u postgres psql
 # CREATE USER netshot WITH ENCRYPTED PASSWORD 'netshot';
 # CREATE DATABASE netshot01 WITH OWNER 'netshot' ENCODING 'UTF8' TEMPLATE template0;
 # \q
 ```
 
-Note: Please see the Security customization section below in regards to the database access password. 
+Note: Please see the Security customization section below in regards to the database access password.
 
+For RHEL/CentOS, ensure local MD5-based connections to the PostgreSQL DB are allowed, i.e. the presence of following lines in `/var/lib/pgsql/12/data/pg_hba.conf`:
+
+```
+host    all             all             127.0.0.1/32            md5
+host    all             all             ::1/128                 md5
+
+```
 
 **2. Install GraalVM JRE**
 
 Netshot requires the [GraalVM](https://www.graalvm.org) JRE (in order to run Javascript and Python scripts).
 
 ```
-$ wget https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-21.0.0/graalvm-ce-java11-linux-amd64-21.0.0.tar.gz
-$ tar xvzf graalvm-ce-java11-linux-amd64-21.0.0.tar.gz
+$ wget https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-21.1.0/graalvm-ce-java11-linux-amd64-21.1.0.tar.gz
+# OR
+$ curl -L https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-21.1.0/graalvm-ce-java11-linux-amd64-21.1.0.tar.gz --remote-name
+$ tar xvzf graalvm-ce-java11-linux-amd64-21.1.0.tar.gz
 $ sudo mkdir /usr/lib/jvm
-$ sudo mv graalvm-ce-java11-21.0.0 /usr/lib/jvm/
-$ sudo ln -sfn /usr/lib/jvm/graalvm-ce-java11-21.0.0 /usr/lib/jvm/graalvm
+$ sudo mv graalvm-ce-java11-21.1.0 /usr/lib/jvm/
+$ sudo ln -sfn /usr/lib/jvm/graalvm-ce-java11-21.1.0 /usr/lib/jvm/graalvm
 $ sudo update-alternatives --install /usr/bin/java java /usr/lib/jvm/graalvm/bin/java 92100
 # OR
-$ alternatives --install /usr/bin/java java /usr/lib/jvm/graalvm/bin/java 92100
+$ sudo alternatives --install /usr/bin/java java /usr/lib/jvm/graalvm/bin/java 92100
 ```
 
 Check that `java` now points to GraalVM JRE:
@@ -44,12 +54,12 @@ $ java -version 2>&1 | grep Environment | grep GraalVM
 
 It should return something like:
 
-`OpenJDK Runtime Environment GraalVM CE 21.0.0 (build 11.0.10+8-jvmci-21.0-b06)`
+`OpenJDK Runtime Environment GraalVM CE 21.1.0 (build 11.0.10+8-jvmci-21.1-b05)`
 
 Install the Python language from GraalVM:
 
 ```
-/usr/lib/jvm/graalvm/bin/gu install python
+sudo /usr/lib/jvm/graalvm/bin/gu install python
 ```
 
 **3. Add a dedicated system user**
@@ -65,7 +75,7 @@ $ sudo useradd --system -k /dev/null --create-home --home /usr/local/netshot -s 
 This certificate will be used by the embedded http server. Please see the Security customization section below for more information.
 
 ```
-$ /usr/lib/jvm/graalvm/bin/keytool -genkey -keyalg RSA -alias selfsigned -keystore /usr/local/netshot/netshot.pfx -storepass password -validity 820 -keysize 4096 -storetype pkcs12 -ext san=dns:localhost -dname "CN=localhost, OU=Netshot, O=Netshot, L=A, ST=OCC, C=FR" -ext KeyUsage=nonRepudiation,digitalSignature,keyEncipherment -ext ExtendedKeyUsage=serverAuth
+$ sudo /usr/lib/jvm/graalvm/bin/keytool -genkey -keyalg RSA -alias selfsigned -keystore /usr/local/netshot/netshot.pfx -storepass password -validity 820 -keysize 4096 -storetype pkcs12 -ext san=dns:localhost -dname "CN=localhost, OU=Netshot, O=Netshot, L=A, ST=OCC, C=FR" -ext KeyUsage=nonRepudiation,digitalSignature,keyEncipherment -ext ExtendedKeyUsage=serverAuth
 ```
 
 Press Enter when asked for a password (we don't use an additional password to protect the key in the keystore).
@@ -83,6 +93,8 @@ $ sudo chmod o-r /usr/local/netshot/netshot.pfx
 $ NETSHOT_VERSION="X.Y.Z"
 $ mkdir netshot_${NETSHOT_VERSION} && cd netshot_${NETSHOT_VERSION}
 $ wget https://github.com/netfishers-onl/Netshot/releases/download/v${NETSHOT_VERSION}/netshot_${NETSHOT_VERSION}.zip
+# OR
+$ curl -L https://github.com/netfishers-onl/Netshot/releases/download/v${NETSHOT_VERSION}/netshot_${NETSHOT_VERSION}.zip --remote-name
 $ unzip netshot_${NETSHOT_VERSION}.zip
 $ sudo cp netshot.jar /usr/local/netshot
 $ sudo mkdir /usr/local/netshot/drivers
