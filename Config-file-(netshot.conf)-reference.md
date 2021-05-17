@@ -77,7 +77,7 @@ TACACS+ authentication:
 *   `netshot.aaa.tacacs.accounting = true`: enables TACACS+ accounting (all write requests will be logged as TACACS+ accounting messages).
 *   `netshot.aaa.tacacs.role.attributename = role`: defines the name of the attribute (returned by the TACACS+ server) which contains the role for Netshot user.
 *   `netshot.aaa.tacacs.role.adminlevelrole = admin`: name of the role as returned by the TACACS+ server which would assign admin level to the user.
-*   `netshot.aaa.tacacs.role.executereadwriterole = execute-read-write`: name of the role as returned by the TACACS+ server which would assign execute/read/write level to the user.
+*   `netshot.aaa.tacacs.role.executereadwritelevelrole = execute-read-write`: name of the role as returned by the TACACS+ server which would assign execute/read/write level to the user.
 *   `netshot.aaa.tacacs.role.readwritelevelrole = read-write`: name of the role as returned by the TACACS+ server which would assign read/write level to the user.
 
 Other:
