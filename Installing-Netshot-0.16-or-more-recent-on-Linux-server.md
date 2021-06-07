@@ -33,13 +33,16 @@ host    all             all             ::1/128                 md5
 Netshot requires the [GraalVM](https://www.graalvm.org) JRE (in order to run Javascript and Python scripts).
 
 ```
-$ wget https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-21.1.0/graalvm-ce-java11-linux-amd64-21.1.0.tar.gz
+$ GRAALVER="21.1.0"
+$ wget https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-$GRAALVER/graalvm-ce-java11-linux-amd64-$GRAALVER.tar.gz
 # OR
-$ curl -L https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-21.1.0/graalvm-ce-java11-linux-amd64-21.1.0.tar.gz --remote-name
-$ tar xvzf graalvm-ce-java11-linux-amd64-21.1.0.tar.gz
+$ curl -L https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-$GRAALVER/graalvm-ce-java11-linux-amd64-$GRAALVER.tar.gz --remote-name
+$ tar xvzf graalvm-ce-java11-linux-amd64-$GRAALVER.tar.gz
 $ sudo mkdir /usr/lib/jvm
-$ sudo mv graalvm-ce-java11-21.1.0 /usr/lib/jvm/
-$ sudo ln -sfn /usr/lib/jvm/graalvm-ce-java11-21.1.0 /usr/lib/jvm/graalvm
+$ sudo mv graalvm-ce-java11-$GRAALVER /usr/lib/jvm/
+$ sudo chown -R root:root /usr/lib/jvm/graalvm-ce-java11-$GRAALVER
+$ sudo chmod 755 /usr/lib/jvm/graalvm-ce-java11-$GRAALVER
+$ sudo ln -sfn /usr/lib/jvm/graalvm-ce-java11-$GRAALVER /usr/lib/jvm/graalvm
 $ sudo update-alternatives --install /usr/bin/java java /usr/lib/jvm/graalvm/bin/java 92100
 # OR
 $ sudo alternatives --install /usr/bin/java java /usr/lib/jvm/graalvm/bin/java 92100
