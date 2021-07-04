@@ -106,3 +106,9 @@ Other:
 *   `netshot.cli.ssh.hostkeyalgorithms = rsa-sha2-256,rsa-sha2-512,ssh-rsa,ssh-dss,ecdsa-sha2-nistp256`: a comma-separated list of host key algorithms for SSH connections to the devices.
 *   `netshot.cli.ssh.ciphers = aes192-cbc,aes256-gcm@openssh.com`: a comma-separated list of symmetric encryption algorithms for the SSH connections to the devices.
 *   `netshot.cli.ssh.macs = hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com`: a comma-separated list of MAC algorithms for the SSH connections to the devices.
+
+#### Python VM - starting with Netshot 0.16
+
+*   `netshot.python.virtualenv = /usr/local/netshot/python/venv`: path to a (Graal) Python virtual environment.
+*   `netshot.python.allowallaccess = true`: true to allow all types of access to the system (unsecure!).
+*   `netshot.python.filesystemfilter = false`: false to disable file system access restriction for Python scripts (unsecure!).
