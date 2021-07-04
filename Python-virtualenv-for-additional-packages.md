@@ -6,7 +6,8 @@ cd /usr/local/netshot
 mkdir python && cd python
 graalpython -m venv venv
 source venv/bin/activate
-pip3 install [some package].whl
+/usr/local/netshot/python/venv/bin/graalpython -m pip install --upgrade pip
+pip3 install [some package]
 ```
 
 Add the following line to `netshot.conf`:
@@ -20,4 +21,11 @@ In your compliance script, you can import the installed package:
 ```
 import site
 import ...
+```
+
+For packages which require additional access to the system, the two additional configuration options might be useful... but are insecure:
+
+```
+netshot.python.allowallaccess = true
+netshot.python.filesystemfilter = false
 ```
