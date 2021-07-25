@@ -418,11 +418,11 @@ Other example, in IOS-XR, if you want all GigabitEthernet interfaces of OSPF to 
 
 #### Script-based rules
 
-The script-based rules are Javascript code.
+The script-based rules are Javascript or Python code.
 
-Click on _Edit the script..._ to open up the Javascript editor. While you are writing your script, you can test it on a specific device by selecting a device at the bottom of the editor and clicking on _Test..._. Click on the underlined result to see the logs.
+Click on _Edit the script..._ to open up the code editor. While you are writing your script, you can test it on a specific device by selecting a device at the bottom of the editor and clicking on _Test..._. Click on the underlined result to see the logs.
 
-Here is a basic (and useless) rule, which will set all devices compliant:
+Here is a basic (and useless) Javascript rule, which will set all devices compliant:
 
 function check(device) { return CONFORMING; }
 
@@ -433,6 +433,7 @@ The function check(_device_, \[_debug_\]) must exist in the code, this is the en
         *   "type", the driver of the device.
         *   "name", the name of the device.
         *   "family", the family of the device.
+        *   "managementDomain", the management domain of the device (0.16.3).
         *   "location", the location of the device.
         *   "contact", the contact for the device.
         *   "softwareVersion", the OS version of the device.
