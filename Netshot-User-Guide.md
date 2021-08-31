@@ -306,7 +306,18 @@ A _Javascript-based diagnostic_ is a piece of Javascript code which must define 
 
 For example, the following code retrieved the current OSPF routed-id from IOS-XR devices:
 
-function diagnose(cli, device, diagnostic) { if (device.get("type") !== "Cisco IOS-XR") { return; } cli.macro("exec"); var showOspf = cli.command("show ospf"); debug("showOspf = " + showOspf); var routerId = showOspf.match(/Routing Process .\* with ID (\[0-9\\.\]+)/m); routerId = routerId ? routerId\[1\] : "Unknown"; diagnostic.set(routerId); }
+```javascript
+function diagnose(cli, device, diagnostic) { 
+        if (device.get("type") !== "Cisco IOS-XR")
+            { return; } 
+        cli.macro("exec");
+        var showOspf = cli.command("show ospf");
+        debug("showOspf = " + showOspf);
+        var routerId = showOspf.match(/Routing Process .\* with ID (\[0-9\\.\]+)/m); 
+        routerId = routerId ? routerId\[1\] : "Unknown";
+        diagnostic.set(routerId); 
+}
+```
 
 To create a _Javascript-based diagnostic_, click the _Create diagnostics..._ button in the main toolbar, in the _Diagnostics_ tab. Then select _Javascript-based diagnostic_ and fill in the required information. The _Result type_ must be consistent with the value the script will be setting.
 
@@ -424,7 +435,11 @@ Click on _Edit the script..._ to open up the code editor. While you are writing 
 
 Here is a basic (and useless) Javascript rule, which will set all devices compliant:
 
-function check(device) { return CONFORMING; }
+```javascript
+function check(device) { 
+        return CONFORMING; 
+}
+```
 
 The function check(_device_, \[_debug_\]) must exist in the code, this is the entry point, which will be called whenever the device must be validated by the rule.
 
@@ -456,7 +471,9 @@ The check function must return one of the following special values:
 
 You can also return the same value along with a text message, that would appear in the device compliance status, mainly to indicate why the device was not compliant:
 
+```javascript
 return { result: NONCONFORMING, comment: "VTY ACL not applied" };
+```
 
 Reports
 -------
