@@ -21,7 +21,7 @@ Many of the most used network devices in the world are supported out-of-the-box 
 
 Netshot is available through a Web application GUI.
 
-First you have to authenticate. The [authentication settings](#authentication) must have been defined by the administrator. If nothing has been done since the setup of the database, the default account is netshot/netshot.
+First you have to authenticate. The [authentication settings](#authentication) must have been defined by the administrator. If nothing has been done since the setup of the database, the default account is admin/netshot.
 
 <img src="https://user-images.githubusercontent.com/14115661/103420294-c9568400-4b96-11eb-9a87-a6076880774a.png" width="400" alt="Login"/>
 
