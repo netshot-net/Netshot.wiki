@@ -34,6 +34,17 @@ host    all             all             ::1/128                 md5
 
 Netshot requires the [GraalVM](https://www.graalvm.org) JRE (in order to run Javascript and Python scripts).
 
+Compatibility matrix:
+<table>
+<thead>
+<tr><th>Netshot</th><th>Graal</th></tr>
+</thead>
+<tbody>
+<tr><td>0.16.0 - 0.16.1</td><td>21.1.0</td></tr>
+<tr><td>0.16.4</td><td>21.2.0</td></tr>
+</tbody>
+</table>
+
 ```
 $ GRAALVER="21.2.0"
 $ wget https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-$GRAALVER/graalvm-ce-java11-linux-amd64-$GRAALVER.tar.gz
