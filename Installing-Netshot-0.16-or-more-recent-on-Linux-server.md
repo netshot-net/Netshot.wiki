@@ -13,6 +13,8 @@ Create database and user for Netshot:
 
 ```
 $ sudo /usr/pgsql-12/bin/postgresql-12-setup initdb # For RHEL/CentOS
+$ sudo systemctl enable postgresql-12.service       # For RHEL/CentOS
+$ sudo systemctl start postgresql-12.service        # For RHEL/CentOS
 $ sudo -u postgres psql
 # CREATE USER netshot WITH ENCRYPTED PASSWORD 'netshot';
 # CREATE DATABASE netshot01 WITH OWNER 'netshot' ENCODING 'UTF8' TEMPLATE template0;
@@ -33,7 +35,7 @@ host    all             all             ::1/128                 md5
 Netshot requires the [GraalVM](https://www.graalvm.org) JRE (in order to run Javascript and Python scripts).
 
 ```
-$ GRAALVER="21.1.0"
+$ GRAALVER="21.2.0"
 $ wget https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-$GRAALVER/graalvm-ce-java11-linux-amd64-$GRAALVER.tar.gz
 # OR
 $ curl -L https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-$GRAALVER/graalvm-ce-java11-linux-amd64-$GRAALVER.tar.gz --remote-name
@@ -56,7 +58,7 @@ $ java -version 2>&1 | grep Environment | grep GraalVM
 
 It should return something like:
 
-`OpenJDK Runtime Environment GraalVM CE 21.1.0 (build 11.0.10+8-jvmci-21.1-b05)`
+`OpenJDK Runtime Environment GraalVM CE 21.2.0 (build 11.0.12+6-jvmci-21.2-b08)`
 
 Install the Python language from GraalVM:
 
@@ -64,7 +66,16 @@ Install the Python language from GraalVM:
 sudo /usr/lib/jvm/graalvm/bin/gu install python
 ```
 
-**3. Add a dedicated system user**
+**3. Other prerequisites**
+
+Some basic packages are required to be installed under RHEL/CentOS:
+
+```
+sudo yum install tar unzip freetype fontconfig dejavu-sans-fonts
+```
+
+
+**4. Add a dedicated system user**
 
 ```
 $ sudo adduser --system --home /usr/local/netshot --disabled-password --disabled-login netshot
@@ -72,7 +83,7 @@ $ sudo adduser --system --home /usr/local/netshot --disabled-password --disabled
 $ sudo useradd --system -k /dev/null --create-home --home /usr/local/netshot -s /bin/false netshot
 ```
 
-**4. Create the SSL certificate**
+**5. Create the SSL certificate**
 
 This certificate will be used by the embedded http server. Please see the Security customization section below for more information.
 
@@ -86,7 +97,7 @@ Press Enter when asked for a password (we don't use an additional password to pr
 $ sudo chmod o-r /usr/local/netshot/netshot.pfx
 ```
 
-**5. Download and install Netshot**
+**6. Download and install Netshot**
 
 * Select your version on the [Release page](https://github.com/netfishers-onl/Netshot/releases).
 * Download that file onto your Ubuntu server and unzip (replace X.Y.Z with the actual version, e.g. 0.16.0):
@@ -113,7 +124,7 @@ $ sudo systemctl enable netshot.service
 ```
 
 
-**8. Start Netshot service**
+**7. Start Netshot service**
 
 ```
 $ sudo systemctl start netshot
@@ -124,7 +135,7 @@ Now you should be able to access Netshot with a browser, on
 Use the account _admin_ (password _netshot_) for the initial login (then you can
 create the real users in the Admin section).
 
-**9. Security customizations**
+**8. Security considerations**
 
 ***SSL certificate***
 
