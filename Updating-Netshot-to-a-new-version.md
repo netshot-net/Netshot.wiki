@@ -45,7 +45,7 @@ netshot.snapshots.binary.path = /var/local/netshot
 ```
 
 ## 0.7.0 or 0.7.1 to 0.7.2
-Remove the unique index from the device table on column connect_ipv4_address.
+Remove the unique index from the device table on column `connect_ipv4_address`.
 ```
 mysql -u netshot -p netshot01
 > SHOW INDEX FROM device;
