@@ -46,11 +46,14 @@ netshot.snapshots.binary.path = /var/local/netshot
 
 ## 0.7.0 or 0.7.1 to 0.7.2
 Remove the unique index from the device table on column connect_ipv4_address.
-
+```
 mysql -u netshot -p netshot01
 > SHOW INDEX FROM device;
+```
 Note the Key name for Column_name connect_ipv4_address, then remove the index:
+```
 > ALTER TABLE device DROP INDEX `key name noted above`;
+```
 
 
 ## Any version to 0.6.0
@@ -59,13 +62,17 @@ existing deployment to 0.6.0 or later, the credentials need to be manually reent
 they are properly encrypted.
 
 1. Access the database
-
+```
 mysql -u netshot -p netshot01
-
+```
 In case you need a cleartext read of the credential sets, run:
+```
 > SELECT * FROM device_credential_set;
+```
 Erase the secrets:
+```
 > UPDATE device_credential_set SET community = NULL, password = NULL, super_password = NULL;
+```
 
 2. Log into the Netshot UI, go to the Admin tab, and edit each account to enter the secret.
 
