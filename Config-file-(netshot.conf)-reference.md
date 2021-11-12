@@ -112,3 +112,10 @@ Other:
 *   `netshot.python.virtualenv = /usr/local/netshot/python/venv`: path to a (Graal) Python virtual environment.
 *   `netshot.python.allowallaccess = true`: true to allow all types of access to the system (unsecure!).
 *   `netshot.python.filesystemfilter = false`: false to disable file system access restriction for Python scripts (unsecure!).
+
+### Clustering - starting with Netshot 0.17
+
+*   `netshot.cluster.enabled = true`: enables clustering mode (default is false).
+*   `netshot.cluster.master.priority = 100`: sets the local instance priority to become cluster master (higher value = higher priority).
+*   `netshot.cluster.runner.priority = 100`: sets the local instance priority to execute tasks (higher value = higher priority).
+*   `netshot.cluster.runner.weight = 100`: sets the relative weight of the local instance to execute tasks (if selected as a runner based on the runner priority value).
