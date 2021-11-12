@@ -35,18 +35,14 @@ host    all             all             ::1/128                 md5
 Netshot requires the [GraalVM](https://www.graalvm.org) JRE (in order to run Javascript and Python scripts).
 
 Compatibility matrix:
-<table>
-<thead>
-<tr><th>Netshot</th><th>Graal</th></tr>
-</thead>
-<tbody>
-<tr><td>0.16.0 - 0.16.1</td><td>21.1.0</td></tr>
-<tr><td>0.16.4</td><td>21.2.0</td></tr>
-</tbody>
-</table>
+
+| Netshot | Graal |
+|---------|-------|
+| 0.16.0 - 0.16.1 | 21.1.0 |
+| 0.17.0          | 21.3.0 |
 
 ```
-$ GRAALVER="21.2.0"
+$ GRAALVER="21.3.0"
 $ wget https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-$GRAALVER/graalvm-ce-java11-linux-amd64-$GRAALVER.tar.gz
 # OR
 $ curl -L https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-$GRAALVER/graalvm-ce-java11-linux-amd64-$GRAALVER.tar.gz --remote-name
@@ -69,7 +65,7 @@ $ java -version 2>&1 | grep Environment | grep GraalVM
 
 It should return something like:
 
-`OpenJDK Runtime Environment GraalVM CE 21.2.0 (build 11.0.12+6-jvmci-21.2-b08)`
+`OpenJDK Runtime Environment GraalVM CE 21.3.0 (build 11.0.13+7-jvmci-21.3-b05)`
 
 Install the Python language from GraalVM:
 
