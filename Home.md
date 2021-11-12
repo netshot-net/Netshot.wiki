@@ -10,6 +10,8 @@ Welcome to the Netshot wiki!
 
 
 # User guides
+* **Main User Guide*
+  * 
 * **[The main User Guide is here](https://github.com/netfishers-onl/Netshot/wiki/Netshot-User-Guide)**
 * [List of supported devices](https://github.com/netfishers-onl/Netshot/tree/master/src/main/resources/drivers)
 * [Config file (netshot.conf) reference](https://github.com/netfishers-onl/Netshot/wiki/Config-file-(netshot.conf)-reference)
