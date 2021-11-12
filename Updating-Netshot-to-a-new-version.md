@@ -1,4 +1,4 @@
-# Common instruction
+# Common instructions
 
 **Important note: Downgrades are only supported by restoring a backup of the database.**
 
