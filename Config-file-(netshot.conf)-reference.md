@@ -113,7 +113,7 @@ Other:
 *   `netshot.python.allowallaccess = true`: true to allow all types of access to the system (unsecure!).
 *   `netshot.python.filesystemfilter = false`: false to disable file system access restriction for Python scripts (unsecure!).
 
-### Clustering - starting with Netshot 0.17
+#### Clustering - starting with Netshot 0.17
 
 *   `netshot.cluster.enabled = true`: enables clustering mode (default is false).
 *   `netshot.cluster.master.priority = 100`: sets the local instance priority to become cluster master (higher value = higher priority).
