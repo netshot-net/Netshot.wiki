@@ -33,7 +33,7 @@ Welcome to the Netshot wiki!
 * [Pushing changes to multiple devices (video, former UI)](https://www.youtube.com/watch?v=6oDq_zDBxwA&t=1s&ab_channel=Netshot)
 * Compliance rule examples >>
   * [Enforcing router name](https://github.com/netfishers-onl/Netshot/wiki/Compliance-rule-example:-Enforcing-IOS-XR-router-name)
-  * [Enforcing IS-IS NET](https://github.com/netfishers-onl/Netshot/wiki/Compliance-script-example---Enforcing-IS-IS-NET)
+  * [Enforcing IS-IS NET](https://github.com/netfishers-onl/Netshot/wiki/Compliance-script-example:--Enforcing-ISIS-NET)
 
 # Developer guides
 * [Compiling Netshot from sources](https://github.com/netfishers-onl/Netshot/wiki/Compiling-Netshot-from-sources)
