@@ -7,7 +7,7 @@ Each supported type of device in Netshot rely on a single Javascript file, which
 
 The Netshot package (especially the .jar file) contains several built-in drivers for some well known network device operating systems. These drivers are automatically loaded from the package without further action, which makes Netshot able to manage most of the router and switch devices out of the box.
 
-Netshot also automatically loads drivers from the file system, which allows you to add your own driver files, by placing them in the directory defined in the [Netshot configuration file](#netshotconf) by netshot.drivers.path.
+Netshot also automatically loads drivers from the file system, which allows you to add your own driver files, by placing them in the directory defined in the [Netshot configuration file](https://github.com/netfishers-onl/Netshot/wiki/Config-file-(netshot.conf)-reference) by `netshot.drivers.path`.
 
 If you want to make changes to an existing built-in driver, you can extract it from the .jar file, and copy it to the driver directory. The driver loaded from the file system has priority over the built-in driver.
 
