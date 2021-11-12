@@ -1,7 +1,7 @@
 # Prerequisites
 
 You need:
-* JDK 8
+* JDK 11
 * Git
 * Maven
 
