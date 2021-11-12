@@ -28,7 +28,9 @@ Welcome to the Netshot wiki!
 * [Web Hooks](https://github.com/netfishers-onl/Netshot/wiki/Web-hooks)
 
 # Tutorials, examples
-* [Pushing changes to multiple devices (Video, old UI)](https://www.youtube.com/watch?v=6oDq_zDBxwA&t=1s&ab_channel=Netshot)
+* [Netshot overview (video, former UI)](https://www.youtube.com/watch?v=ZZtzZhXQbfw&ab_channel=Netshot)
+* [First connection (video, former UI)](https://www.youtube.com/watch?v=OVVSrdpr4RY&ab_channel=Netshot)
+* [Pushing changes to multiple devices (video, former UI)](https://www.youtube.com/watch?v=6oDq_zDBxwA&t=1s&ab_channel=Netshot)
 * Compliance rule examples:
   * [Enforcing IS-IS NET](https://github.com/netfishers-onl/Netshot/wiki/Compliance-script-example---Enforcing-IS-IS-NET)
 
