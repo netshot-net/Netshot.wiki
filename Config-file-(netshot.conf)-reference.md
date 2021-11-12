@@ -116,6 +116,7 @@ Other:
 #### Clustering - starting with Netshot 0.17
 
 *   `netshot.cluster.enabled = true`: enables clustering mode (default is false).
+*   `netshot.cluster.id = [20 lowercase letters or figures]`: statically assigns a cluster member unique identifier to the local instance (this is recommended when using cluster mode).
 *   `netshot.cluster.master.priority = 100`: sets the local instance priority to become cluster master (higher value = higher priority).
 *   `netshot.cluster.runner.priority = 100`: sets the local instance priority to execute tasks (higher value = higher priority).
 *   `netshot.cluster.runner.weight = 100`: sets the relative weight of the local instance to execute tasks (if selected as a runner based on the runner priority value).
