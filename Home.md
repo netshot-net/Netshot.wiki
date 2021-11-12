@@ -10,7 +10,7 @@ Welcome to the Netshot wiki!
 
 
 # User guides
-* **Main User Guide**
+* **Main User Guide >>**
   * [Overview](https://github.com/netfishers-onl/Netshot/wiki/User-Guide:-Overview)
   * [Devices](https://github.com/netfishers-onl/Netshot/wiki/User-Guide:-Devices)
   * [Diagnostics](https://github.com/netfishers-onl/Netshot/wiki/User-Guide:-Device-Diagnostics)
@@ -20,7 +20,6 @@ Welcome to the Netshot wiki!
   * [Administration](https://github.com/netfishers-onl/Netshot/wiki/User-Guide:-Administration)
   * [Device drivers](https://github.com/netfishers-onl/Netshot/wiki/User-Guide:-Device-drivers)
   * [Clustering and High Availability](https://github.com/netfishers-onl/Netshot/wiki/Clustering-and-High-Availability)
-* **[The main User Guide is here](https://github.com/netfishers-onl/Netshot/wiki/Netshot-User-Guide)**
 * [List of supported devices](https://github.com/netfishers-onl/Netshot/tree/master/src/main/resources/drivers)
 * [Config file (netshot.conf) reference](https://github.com/netfishers-onl/Netshot/wiki/Config-file-(netshot.conf)-reference)
 * [Snapshot troubleshooting](https://github.com/netfishers-onl/Netshot/wiki/Snapshot-troubleshooting)
