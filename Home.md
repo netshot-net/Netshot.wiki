@@ -34,6 +34,7 @@ Welcome to the Netshot wiki!
 * Compliance rule examples >>
   * [Enforcing router name](https://github.com/netfishers-onl/Netshot/wiki/Compliance-rule-example:-Enforcing-IOS-XR-router-name)
   * [Enforcing IS-IS NET](https://github.com/netfishers-onl/Netshot/wiki/Compliance-script-example:--Enforcing-ISIS-NET)
+  * [Extracting NTP stratum](https://github.com/netfishers-onl/Netshot/wiki/Diagnostic-Example:-NTP-stratum)
 
 # Developer guides
 * [Compiling Netshot from sources](https://github.com/netfishers-onl/Netshot/wiki/Compiling-Netshot-from-sources)
