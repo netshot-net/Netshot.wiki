@@ -1,13 +1,14 @@
-Clustering
-----------
-
 # Introduction
 
 Starting with version 0.17, Netshot supports running in **cluster mode**. In this mode, several Netshot instances (servers) interact to load balance the tasks (snapshots, compliance checks, etc.). In case of failure of a member, the pending and tasks are automatically redistributed to other instances.
 
 Note: Clustering requires PostgreSQL as the underlying database.
 
-# How it works
+The other component to look at, in order to achieve full redundancy, is obviously the database.
+With PostgreSQL, [multiple options exist](https://www.postgresql.org/docs/12/high-availability.html). Netshot 0.17 also brings some enhancements in the way it connects to the database, for a better support of PostgreSQL primary/secondary databases.
+
+
+# Application-level redundancy
 
 ## Roles
 
@@ -32,7 +33,9 @@ For instance, if the cluster has the following members:
 Assuming that all servers are simultaneously started:
 * server1 will be cluster master.
 * About 4/5th of the tasks will be assigned to server2, 1/5th to server3.
+* In case of failure of server2 or server3, all tasks will run on the remaining.
 * In case of failure of both server2 and server3, server1 will execute the tasks itself.
+* In case of failure of server1, the new master will be either server2 or server3 based on their IDs.
 
 
 ### Instance ID
@@ -41,25 +44,47 @@ Each instance joining the cluster requires a unique identifier. This should be s
 
 ## Communication between members
 
-Cluster members exchange HA messages using PostgreSQL notification system. Thus, there is no need to open additional protocol/port on firewalls, or to install message buses or whatever.
-
-## Database
-
+Cluster members exchange HA messages using PostgreSQL notification system as message bus. Thus, there is no need to open additional protocol/port on firewalls, or to install whatever else. Only access to PostgreSQL server/cluster from each Netshot cluster member is required.
 
 
 ## User Interface
 
 Northbound interface (Web GUI, REST API) remains available on all cluster members, whatever the actual role is.
 
-## Drivers
+New API endpoints have been added to retrieve the clustering status (please check OpenAPI browser).
+
+## Configuration files
+
+Each server instance has its own configuration file. You must ensure that the various instance configurations are consistent, especially the clustering configuration (of course), and the encryption settings. 
+
+## Device drivers
 
 As of Netshot 0.17, the devices drivers are NOT automatically synchronized between the cluster members. If you install custom drivers on one instance (additional JavaScript drivers), they need to be manually copied to other instances. The synchronization status of the device drivers between cluster instances can be checked in the _Admin_ page, by looking at the driver hash of each instance member.
 
-# Enabling cluster mode
+Note: The _Refresh drivers_ button on the _Admin_ page automatically propagates the refresh to the other instances.
+
+## Device configuration files
+
+For the device drivers (Checkpoint for example) which store data as files (outside of the database), an additional synchronization mechanism must be set up to ensure that these files are copied to all instances with northbound interface. The folder to synchronize is `/var/local/netshot` (or whatever is configured in the main configuration file under `netshot.snapshots.binary.path`).
+Possible solutions:
+* Shared partition mount point, for example using NFS.
+* Frequent rsync's between servers.
+* ...
+
+# Database redundancy
+
+PostgreSQL offers multiple options to achieve database redundancy for load balancing and high availability.
+The user guide describe them in details: https://www.postgresql.org/docs/12/high-availability.html
+
+A common choice is to deploy a primary database, in read/write mode, with synchronous replication to a secondary database, which can be used for read-only requests, and can be promoted to primary in case of major failure on the first node.
+
+Netshot 0.17+ can take benefit of this setup, by configuring th
+
+# High availability configuration
 
 As previously stated, this requires Netshot 0.17+ and PostgreSQL as database.
 
-* The same version of Netshot must be deployed on the target servers, using the standard installation procedure.
+* The same version of Netshot must be deployed on the target servers, using the [standard installation procedure](https://github.com/netfishers-onl/Netshot/wiki/Installing-Netshot-0.16-or-more-recent-on-Linux-server).
 * On each server, the following minimal configuration is required in `/etc/netshot.conf`:
 
 ```
