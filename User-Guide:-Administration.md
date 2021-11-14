@@ -74,7 +74,7 @@ When adding a device to Netshot, the available credential sets will be tried in 
 
 ### Device types
 
-The Admin page lets the administrator dynamically reload the [Javascript driver files](#devicedrivers).
+The Admin page lets the administrator dynamically reload the [[Javascript driver files|User Guide: Device drivers]].
 
 By clicking on the _Reload the drivers_ button, the driver files will be scanned and reloaded, so any change made to them will be taken into account by Netshot.
 
