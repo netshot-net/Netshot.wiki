@@ -78,13 +78,13 @@ The Admin page lets the administrator dynamically reload the [Javascript driver 
 
 By clicking on the _Reload the drivers_ button, the driver files will be scanned and reloaded, so any change made to them will be taken into account by Netshot.
 
-### Web Hooks
+### Web Hooks (starting with Netshot 0.16)
 
 With Web Hooks, Netshot will trigger HTTP POST calls upon specific events, such as the end of a snapshot task.
 
 See also [dedicated page on Web Hooks](https://github.com/netfishers-onl/Netshot/wiki/Web-hooks).
 
-### Cluster members
+### Cluster members (starting with Netshot 0.17)
 
 In clustering mode, the _Admin_ page shows the cluster members and their state.
 See [[Clustering and High Availability]] for more details.
