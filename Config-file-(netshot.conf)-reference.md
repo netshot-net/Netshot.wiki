@@ -31,7 +31,7 @@ Netshot needs to be restarted after a change to the configuration file so the ne
 *   `netshot.db.password = netshot`: sets the password to be used to access the database.
 *   `netshot.db.encryptionpassword = netshot`: sets the password used to encrypt sensible data (such as credentials) in the database.
 
-*   `netshot.db.readurl = jdbc:postgresql://otherserver:5432/netshot01?sslmode=disable`: sets the URI to access a secondary database, in read-only mode - starting with Netshot 0.17. The default is no secondary database. Please check [[High availability guide|Editing Clustering and High Availability]] for more details.
+*   `netshot.db.readurl = jdbc:postgresql://otherserver:5432/netshot01?sslmode=disable`: sets the URI to access a secondary database, in read-only mode - starting with Netshot 0.17. The default is no secondary database. Please check [[High availability guide|Clustering and High Availability]] for more details.
 
 #### Embedded HTTP server
 
