@@ -83,3 +83,10 @@ By clicking on the _Reload the drivers_ button, the driver files will be scanned
 With Web Hooks, Netshot will trigger HTTP POST calls upon specific events, such as the end of a snapshot task.
 
 See also [dedicated page on Web Hooks](https://github.com/netfishers-onl/Netshot/wiki/Web-hooks).
+
+### Cluster members
+
+In clustering mode, the _Admin_ page shows the cluster members and their state.
+See [[Clustering and High Availability]] for more details.
+
+Note: The expired members will disappear at next reload of the current server.
