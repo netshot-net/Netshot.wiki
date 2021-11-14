@@ -16,7 +16,7 @@ With PostgreSQL, [multiple options exist](https://www.postgresql.org/docs/12/hig
 
 Among the members of a cluster, one member (and only one) is elected as **master** unit. The role of the master instance is to load balance the new tasks to the possible runners (including itself if selected as task runner). It also monitors the other members and reassigns tasks in case of failure of one of them.
 
-The master instance is chosen at startup between the available members, based on the highest _master priority_ (100 by default, this can be customized in [Netshot configuration file](https://github.com/netfishers-onl/Netshot/wiki/Config-file-(netshot.conf)-reference)). The local instance ID is the tie breaker. There is no preemption on the master role.
+The master instance is chosen at startup between the available members, based on the highest _master priority_ (100 by default, this can be customized in [[Netshot configuration file|Config file (netshot.conf) reference]]. The local instance ID is the tie breaker. There is no preemption on the master role.
 
 ### Runner
 
@@ -40,7 +40,7 @@ Assuming that all servers are simultaneously started:
 
 ### Instance ID
 
-Each instance joining the cluster requires a unique identifier. This should be set up in [Netshot configuration file](https://github.com/netfishers-onl/Netshot/wiki/Config-file-(netshot.conf)-reference)). If the configuration is missing, an ID will be automatically generated but this is not recommended as the ID could change after a restart.
+Each instance joining the cluster requires a unique identifier. This should be set up in [[Netshot configuration file|Config file (netshot.conf) reference]]. If the configuration is missing, an ID will be automatically generated but this is not recommended as the ID could change after a restart.
 
 ## Communication between members
 
@@ -78,16 +78,35 @@ The user guide describe them in details: https://www.postgresql.org/docs/12/high
 
 A common choice is to deploy a primary database, in read/write mode, with synchronous replication to a secondary database, which can be used for read-only requests, and can be promoted to primary in case of major failure on the first node.
 
-Netshot 0.17+ can take benefit of this setup, by configuring th
+Netshot 0.17+ can take benefit of this setup, by configuring two database URIs:
+* The main one, `netshot.db.url`, points to the read-write database instance.
+* The second one, `netshot.db.readurl`, points to the read-only database instance.
+If that second option is configured, Netshot will use the given server for all read-only requests - that will effectively balance the load.
+
+Assuming that the PostgreSQL database is set up using server1 as primary instance and sever2 as secondary instance, one can configure Netshot as follows:
+
+```
+netshot.db.url = jdbc:postgresql://server1,server2/netshot01?sslmode=disable&targetServerType=primary&hostRecheckSeconds=5
+netshot.db.readurl = jdbc:postgresql://server1,server2/netshot01?sslmode=disable&targetServerType=preferSecondary&hostRecheckSeconds=5
+```
+With this configuration, all read-only requests will be sent to server2, while server1 will receive read-write requests. In case of failure of one of the two servers, Netshot will use the remaining one. If server1 fails and server2 is not promoted to primary, all read operations will still be possible in Netshot.
+
 
 # High availability configuration
 
 As previously stated, this requires Netshot 0.17+ and PostgreSQL as database.
 
-* The same version of Netshot must be deployed on the target servers, using the [standard installation procedure](https://github.com/netfishers-onl/Netshot/wiki/Installing-Netshot-0.16-or-more-recent-on-Linux-server).
+* The same version of Netshot must be deployed on the target servers, using the [[standard installation procedure|Installing Netshot 0.16 or more recent on Linux server]].
 * On each server, the following minimal configuration is required in `/etc/netshot.conf`:
 
 ```
 netshot.cluster.enabled = true
 netshot.cluster.id = [20 figures or lowercase letters unique to each server]
+```
+
+* For database high availability, deploy two PostgreSQL instances (server1 and server2) in [streaming replication mode](https://www.postgresql.org/docs/12/warm-standby.html#STREAMING-REPLICATION), and configure the Netshot instances as follows:
+
+```
+netshot.db.url = jdbc:postgresql://server1,server2/netshot01?sslmode=disable&targetServerType=primary&hostRecheckSeconds=5
+netshot.db.readurl = jdbc:postgresql://server1,server2/netshot01?sslmode=disable&targetServerType=preferSecondary&hostRecheckSeconds=5
 ```
