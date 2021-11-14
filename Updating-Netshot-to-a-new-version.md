@@ -36,6 +36,8 @@ Starting with version 0.16, Netshot relies on GraalVM capabilities to execute Ja
 
 Please refer to the standard install instructions to set up GraalVM.
 
+**For each version, check the install guide for the proper GraalVM version to use.**
+
 
 ## 0.12.x to 0.13.0
 For binary file attributes (used by Checkpoint drivers), add the following configuration
