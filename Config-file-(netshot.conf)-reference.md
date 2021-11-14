@@ -26,10 +26,12 @@ Netshot needs to be restarted after a change to the configuration file so the ne
 
 #### Database configuration
 
-*   `netshot.db.url = jdbc:mysql://server/netshot01`: sets the URI to access the Netshot database.
-*   `netshot.db.username = user1`: sets the username to be used to access the database.
-*   `netshot.db.password = pass1`: sets the password to be used to access the database.
+*   `netshot.db.url = jdbc:postgresql://localhost:5432/netshot01?sslmode=disable`: sets the URI to access the Netshot database.
+*   `netshot.db.username = netshot`: sets the username to be used to access the database.
+*   `netshot.db.password = netshot`: sets the password to be used to access the database.
 *   `netshot.db.encryptionpassword = netshot`: sets the password used to encrypt sensible data (such as credentials) in the database.
+
+*   `netshot.db.readurl = jdbc:postgresql://otherserver:5432/netshot01?sslmode=disable`: sets the URI to access a secondary database, in read-only mode - starting with Netshot 0.17. The default is no secondary database. Please check [[High availability guide|Editing Clustering and High Availability]] for more details.
 
 #### Embedded HTTP server
 
