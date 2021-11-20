@@ -1,12 +1,12 @@
 Welcome to the Netshot wiki!
 
 # Installation guides
-* **[Installing Netshot 0.16 (or more recent) on Linux](https://github.com/netfishers-onl/Netshot/wiki/Installing-Netshot-0.16-or-more-recent-on-Linux-server)**
-* [Installing Netshot 0.15.2 (or older) on Ubuntu 16 or later (or any Debian-based distribution)](https://github.com/netfishers-onl/Netshot/wiki/Installing-Netshot-on-Ubuntu-16-or-later-(or-any-Debian-based-distribution))
-* [Installing Netshot 0.15.2 (or older) on Redhat or CentOS](https://github.com/netfishers-onl/Netshot/wiki/Installing-Netshot-on-Redhat-or-CentOS)
-* [Release notes](https://github.com/netfishers-onl/Netshot/blob/master/dist/README.txt)
-* [Upgrade guide](https://github.com/netfishers-onl/Netshot/wiki/Updating-Netshot-to-a-new-version)
-* [Running in Docker](https://github.com/netfishers-onl/Netshot/wiki/Running-Netshot-in-Docker)
+* **[[Installing Netshot 0.16 or more recent on Linux server]]**
+* [[Installing Netshot 0.15.2 (or older) on Ubuntu 16 or later (or any Debian based distribution)]]
+* [[Installing Netshot 0.15.2 (or older) on Redhat or CentOS]]
+* **[Releases and downloads](https://github.com/netfishers-onl/Netshot/releases)**
+* [[Upgrade Guide|Updating Netshot to a new version]]
+* [[Running Netshot in Docker]]
 
 
 # User guides
@@ -26,6 +26,7 @@ Welcome to the Netshot wiki!
 * [Loading an alternative driver into Netshot](https://github.com/netfishers-onl/Netshot/wiki/Loading-an-alternative-driver-into-Netshot)
 * [Using the REST API](https://github.com/netfishers-onl/Netshot/wiki/Using-the-REST-API)
 * [Web Hooks](https://github.com/netfishers-onl/Netshot/wiki/Web-hooks)
+* [[Python virtualenv for additional packages]]
 
 # Tutorials, examples
 * [Netshot overview (video, former UI)](https://www.youtube.com/watch?v=ZZtzZhXQbfw&ab_channel=Netshot)
@@ -37,8 +38,8 @@ Welcome to the Netshot wiki!
   * [Extracting NTP stratum](https://github.com/netfishers-onl/Netshot/wiki/Diagnostic-Example:-NTP-stratum)
 
 # Developer guides
-* [Compiling Netshot from sources](https://github.com/netfishers-onl/Netshot/wiki/Compiling-Netshot-from-sources)
-* [Writing a new driver for Netshot](https://github.com/netfishers-onl/Netshot/wiki/Writing-a-new-driver-for-Netshot)
+* [[Compiling Netshot from sources]]
+* [[Writing a new driver for Netshot]]
 
 # Contact, support
 
