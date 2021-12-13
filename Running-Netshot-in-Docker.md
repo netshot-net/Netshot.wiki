@@ -4,8 +4,9 @@
 # Select a specific version
 VERSION=0.16.3
 git clone https://github.com/netfishers-onl/Netshot
+cd Netshot
 git checkout v$VERSION
-docker built -t netshot:$VERSION .
+docker build -t netshot:$VERSION .
 ```
 
 # Starting the container
