@@ -39,6 +39,7 @@ Netshot needs to be restarted after a change to the configuration file so the ne
 *   `netshot.http.ssl.keystore.file = /usr/local/netshot/netshot.jks`: sets the location of the keystore containing the SSL certificate for the embedded HTTPS server. The default is netshot.jks in the current directory. Netshot can't start without this file.
 *   `netshot.http.ssl.keystore.pass = pass2`: sets the password of the keystore containing the SSL certificate for the embedded HTTPS server. The default is netshotpass.
 *   `netshot.http.baseport = 9443`: sets the TCP port of the embedded HTTPS server. The default is 8443.
+*   `netshot.http.trustxforwardedfor = true`: trusts the X-Forwarded-For HTTP header in requests to log the request source IP address (used AAA audit). False by default. (Netshot >= 0.17.1)
 
 #### Syslog server
 
