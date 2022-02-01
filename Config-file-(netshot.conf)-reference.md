@@ -22,6 +22,7 @@ Netshot needs to be restarted after a change to the configuration file so the ne
 *   `netshot.log.audit.file = /var/log/netshot/audit.log`: enables logging of audit-related messages (authentication, authorization) to the given file. Setting the audit level to something like INFO is also required.
 *   `netshot.log.audit.level = INFO`: sets the logging level of audit-related messages.
 *   `netshot.log.syslog1.host = 10.0.16.16`: enables remote logging (syslog) to the specified host. Increment the number, e.g. syslog2, syslog3, etc. to configure several syslog destinations.
+*   `netshot.log.syslog1.port = 514`: sets the Syslog remote port.
 *   `netshot.log.syslog1.facility = LOCAL7`: sets the Syslog facility to use for the syslog server.
 
 #### Database configuration
