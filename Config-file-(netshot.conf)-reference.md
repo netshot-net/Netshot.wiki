@@ -111,11 +111,16 @@ Other:
 *   `netshot.cli.ssh.ciphers = aes192-cbc,aes256-gcm@openssh.com`: a comma-separated list of symmetric encryption algorithms for the SSH connections to the devices.
 *   `netshot.cli.ssh.macs = hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com`: a comma-separated list of MAC algorithms for the SSH connections to the devices.
 
+#### JavaScript VM
+
+*   `netshot.javascript.maxexecutiontime = 60000`: maximum time (in milliseconds) a JavaScript compliance script will be allowed to run - starting with Netshot 0.17.1. The default is 60000 (ms).
+
 #### Python VM - starting with Netshot 0.16
 
 *   `netshot.python.virtualenv = /usr/local/netshot/python/venv`: path to a (Graal) Python virtual environment.
 *   `netshot.python.allowallaccess = true`: true to allow all types of access to the system (unsecure!).
 *   `netshot.python.filesystemfilter = false`: false to disable file system access restriction for Python scripts (unsecure!).
+*   `netshot.python.maxexecutiontime = 60000`: maximum time (in milliseconds) a Python compliance script will be allowed to run - starting with Netshot 0.17.1. The default is 60000 (ms).
 
 #### Clustering - starting with Netshot 0.17
 
