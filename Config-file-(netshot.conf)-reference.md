@@ -9,7 +9,9 @@ _parameter_ = _value_
 
 If a line starts with #, it will be ignored.
 
-Netshot needs to be restarted after a change to the configuration file so the new parameters are taken into account.
+Some parameters can be re-read and applied upon HUP signal, otherwise Netshot needs to be restarted after a change to the configuration file so the new parameters are taken into account.
+
+The configuration parameters may also be passed to Netshot using environment variables: replace "."s with "_"s and convert to uppercase. Example: `netshot.log.file` -> `NETSHOT_LOG_FILE` 
 
 #### Logging configuration
 
