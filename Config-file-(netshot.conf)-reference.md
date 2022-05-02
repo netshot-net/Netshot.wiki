@@ -74,6 +74,7 @@ RADIUS authentication:
     *   `netshot.aaa.radius.method = chap`: CHAP.
     *   `netshot.aaa.radius.method = eap-md5`: EAP-MD5.
     *   `netshot.aaa.radius.method = eap-mschapv2`: EAP-MSCHAPv2.
+*   `netshot.aaa.radius.nasidentifier = netshotid`: adds a NAS Identifier attribute to requests (no identifier is set by default).
 
 TACACS+ authentication:
 *   `netshot.aaa.tacacs1.ip = 1.2.3.4`, `netshot.aaa.tacacs1.port = 49`, `netshot.aaa.tacacs1.secret = MyKey#1`: defines the first TACACS+ server to be used for user authentication.
