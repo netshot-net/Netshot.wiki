@@ -107,7 +107,11 @@ Other:
 #### CLI, SSH and Telnet
 
 *   `netshot.cli.telnet.connectiontimeout = 5000`: the maximum time to establish a Telnet session with a device (in milliseconds).
+*   `netshot.cli.telnet.receivetimeout = 60000`: the maximum time to wait for data in a Telnet session (in milliseconds).
+*   `netshot.cli.telnet.commandtimeout = 120000`: the maximum time to wait for a command output in a Telnet session (in milliseconds).
 *   `netshot.cli.ssh.connectiontimeout = 5000`: the maximum time to establish a SSH session with a device (in milliseconds).
+*   `netshot.cli.ssh.receivetimeout = 60000`: the maximum time to wait for data in a SSH session (in milliseconds).
+*   `netshot.cli.ssh.commandtimeout = 120000`: the maximum time to wait for a command output in a SSH session (in milliseconds).
 *   `netshot.cli.ssh.kexalgorithms = diffie-hellman-group16-sha512,diffie-hellman-group14-sha256`: a comma-separated list of Key Exchange algorithms for SSH connections to the devices.
 *   `netshot.cli.ssh.hostkeyalgorithms = rsa-sha2-256,rsa-sha2-512,ssh-rsa,ssh-dss,ecdsa-sha2-nistp256`: a comma-separated list of host key algorithms for SSH connections to the devices.
 *   `netshot.cli.ssh.ciphers = aes192-cbc,aes256-gcm@openssh.com`: a comma-separated list of symmetric encryption algorithms for the SSH connections to the devices.
