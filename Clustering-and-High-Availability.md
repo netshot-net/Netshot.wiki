@@ -71,6 +71,10 @@ Possible solutions:
 * Frequent rsync's between servers.
 * ...
 
+## SNMP collector
+
+The integrated SNMP collector reacts to SNMP traps indicating configuration change on a device to trigger an automatic snapshot. When working in cluster mode, starting with Netshot 0.18.3, any Netshot instance can receive the trap, it will notify the master to trigger a snapshot for the given device assuming another automatic snapshot is not already pending.
+
 # Database redundancy
 
 PostgreSQL offers multiple options to achieve database redundancy for load balancing and high availability.
@@ -90,11 +94,6 @@ netshot.db.url = jdbc:postgresql://server1,server2/netshot01?sslmode=disable&tar
 netshot.db.readurl = jdbc:postgresql://server1,server2/netshot01?sslmode=disable&targetServerType=preferSecondary&hostRecheckSeconds=5
 ```
 With this configuration, all read-only requests will be sent to server2, while server1 will receive read-write requests. In case of failure of one of the two servers, Netshot will use the remaining one. If server1 fails and server2 is not promoted to primary, all read operations will still be possible in Netshot.
-
-
-## SNMP collector
-
-The integrated SNMP collector reacts to SNMP traps indicating configuration change on a device to trigger an automatic snapshot. When working in cluster mode, starting with Netshot 0.18.3, any Netshot instance can receive the trap, it will notify the master to trigger a snapshot for the given device assuming another automatic snapshot is not already pending.
 
 # High availability configuration
 
