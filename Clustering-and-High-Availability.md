@@ -92,6 +92,10 @@ netshot.db.readurl = jdbc:postgresql://server1,server2/netshot01?sslmode=disable
 With this configuration, all read-only requests will be sent to server2, while server1 will receive read-write requests. In case of failure of one of the two servers, Netshot will use the remaining one. If server1 fails and server2 is not promoted to primary, all read operations will still be possible in Netshot.
 
 
+## SNMP collector
+
+The integrated SNMP collector reacts to SNMP traps indicating configuration change on a device to trigger an automatic snapshot. When working in cluster mode, starting with Netshot 0.18.3, any Netshot instance can receive the trap, it will notify the master to trigger a snapshot for the given device assuming another automatic snapshot is not already pending.
+
 # High availability configuration
 
 As previously stated, this requires Netshot 0.17+ and PostgreSQL as database.
