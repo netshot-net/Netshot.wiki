@@ -166,15 +166,13 @@ In the DB, sensitive information such as device access CLI accounts and SNMP com
 
 For production servers, it is highly recommended to schedule automatic backups of the DB and of the binary snapshot folder (`/var/local/netshot` by default). You might also want to back up the Sensitive information password (see above) in a different place.
 
-**10. Optional - UDP port translation**
+**10. Optional - Syslog and SNMP trap UDP ports**
 
-By default, Netshot runs as a non-root user, and listens to non-privileged ports UDP/1162 (for SNMP traps) and UDP/1514 (for Syslog messages) instead of (respectively) UDP/162 and UDP/514.
+By default, Netshot listens to non-privileged ports UDP/1162 (for SNMP traps) and UDP/1514 (for Syslog messages) instead of (respectively) UDP/162 and UDP/514.
 
-If you want Netshot to detect changes from Syslog and/or SNMP messages sent by the devices without changing the default target ports on devices, you can translate the UDP ports using iptables:
-
+If you want Netshot to detect changes from Syslog and/or SNMP messages sent by the devices without changing the default target ports on devices, you can edit netshot.conf and set the default ports, using the following parameters:
 ```
-# For ifup-based systems:
-$ sudo cp ifup-netshot /etc/network/if-up.d/netshot
-$ sudo chown root:root /etc/network/if-up.d/netshot
-$ sudo chmod +x /etc/network/if-up.d/netshot
+netshot.syslog.port = 514
+netshot.snmptrap.port = 162
 ```
+Although running with non-root user, Netshot should be able to listen to privileged UDP ports thanks to `CAP_NET_BIND_SERVICE` capability set by SystemD launch file.
