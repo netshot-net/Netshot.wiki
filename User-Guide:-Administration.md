@@ -14,6 +14,7 @@ When an user tries to log into Netshot, Netshot first looks for a _local_ accoun
 To enable local authentication, simply create _local_ accounts in the Admin page.
 
 *   Users with _visitor_ permissions may only see the content of Netshot, then cannot change anything.
+*   Users with _operator_ permissions have also read only permissions, but they can start simple standard tasks (run snapshots, diagnostics, compliance checks). Added with Netshot 0.19.
 *   Users with _read-write_ permissions may see, create, edit, delete everything, schedule tasks, but they cannot create, edit or create device scripts and diagnostics, nor touch to the items from the Admin tab.
 *   Users with _read-write & device commands_ permissions may also alter scripts and diagnostics.
 *   Users with _admin_ permissions may do everything.
