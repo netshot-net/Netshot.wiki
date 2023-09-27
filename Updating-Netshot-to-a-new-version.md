@@ -30,6 +30,10 @@ If you have made local changes to your drivers, or have written your own drivers
 
 # Specific update steps
 
+## Any version to 0.19+
+
+Java environment must be upgraded to GraalVM for Java 17. Check the install guide for version details.
+
 ## Any version to 0.16+
 
 Starting with version 0.16, Netshot relies on GraalVM capabilities to execute JavaScript and Python driver, compliance and diagnostic scripts. Thus the standard Oracle or OpenJDK JRE must be replaced by a GraalVM JRE.
