@@ -39,19 +39,21 @@ Compatibility matrix:
 | Netshot | Graal |
 |---------|-------|
 | 0.16.0 - 0.16.3 | 21.1.0 |
-| 0.16.4 and newer | 21.3.0 |
+| 0.16.4 - 0.18.x | 21.3.0 |
+| 0.19.0 and newer | 17.0.8-graal |
 
+For moderm GraalVM versions:
 ```
-$ GRAALVER="21.3.0"
-$ wget https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-$GRAALVER/graalvm-ce-java11-linux-amd64-$GRAALVER.tar.gz
+$ GRAALVER="17.0.8"
+$ wget https://download.oracle.com/graalvm/17/archive/graalvm-jdk-${GRAALVER}_linux-x64_bin.tar.gz
 # OR
-$ curl -L https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-$GRAALVER/graalvm-ce-java11-linux-amd64-$GRAALVER.tar.gz --remote-name
-$ tar xvzf graalvm-ce-java11-linux-amd64-$GRAALVER.tar.gz
+$ curl -L https://download.oracle.com/graalvm/17/archive/graalvm-jdk-${GRAALVER}_linux-x64_bin.tar.gz --remote-name
+$ tar xvzf graalvm-jdk-${GRAALVER}_linux-x64_bin.tar.gz
 $ sudo mkdir /usr/lib/jvm
-$ sudo mv graalvm-ce-java11-$GRAALVER /usr/lib/jvm/
-$ sudo chown -R root:root /usr/lib/jvm/graalvm-ce-java11-$GRAALVER
-$ sudo chmod 755 /usr/lib/jvm/graalvm-ce-java11-$GRAALVER
-$ sudo ln -sfn /usr/lib/jvm/graalvm-ce-java11-$GRAALVER /usr/lib/jvm/graalvm
+$ sudo mv graalvm-jdk-${GRAALVER}* /usr/lib/jvm/
+$ sudo chown -R root:root /usr/lib/jvm/graalvm-jdk-${GRAALVER}*
+$ sudo chmod 755 /usr/lib/jvm/graalvm-jdk-${GRAALVER}*
+$ sudo ln -sfn /usr/lib/jvm/graalvm-jdk-${GRAALVER}* /usr/lib/jvm/graalvm
 $ sudo update-alternatives --install /usr/bin/java java /usr/lib/jvm/graalvm/bin/java 92100
 # OR
 $ sudo alternatives --install /usr/bin/java java /usr/lib/jvm/graalvm/bin/java 92100
@@ -65,12 +67,12 @@ $ java -version 2>&1 | grep Environment | grep GraalVM
 
 It should return something like:
 
-`OpenJDK Runtime Environment GraalVM CE 21.3.0 (build 11.0.13+7-jvmci-21.3-b05)`
+`Java(TM) SE Runtime Environment Oracle GraalVM 17.0.8+9.1 (build 17.0.8+9-LTS-jvmci-23.0-b14)`
 
-Install the Python language from GraalVM:
+Install the JS and Python languages from GraalVM:
 
 ```
-sudo /usr/lib/jvm/graalvm/bin/gu install python
+sudo /usr/lib/jvm/graalvm/bin/gu install js python
 ```
 
 **3. Other prerequisites**
@@ -127,6 +129,7 @@ $ sudo cp netshot.conf /etc/netshot.conf
 $ sudo chown netshot /etc/netshot.conf
 $ sudo chmod 400 /etc/netshot.conf
 $ sudo cp systemd-netshot /etc/systemd/system/netshot.service
+$ sudo systemctl daemon-reload
 $ sudo systemctl enable netshot.service
 ```
 
