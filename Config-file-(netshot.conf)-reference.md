@@ -42,7 +42,7 @@ The configuration parameters may also be passed to Netshot using environment var
 *   `netshot.http.ssl.keystore.file = /usr/local/netshot/netshot.jks`: sets the location of the keystore containing the SSL certificate for the embedded HTTPS server. The default is netshot.jks in the current directory. Netshot can't start without this file.
 *   `netshot.http.ssl.keystore.pass = pass2`: sets the password of the keystore containing the SSL certificate for the embedded HTTPS server. The default is netshotpass.
 *   `netshot.http.baseport = 9443`: sets the TCP port of the embedded HTTPS server. The default is 8443.
-*   `netshot.http.trustxforwardedfor = true`: trusts the X-Forwarded-For HTTP header in requests to log the request source IP address (used AAA audit). False by default. (Netshot >= 0.17.1)
+*   `netshot.http.trustxforwardedfor = true`: trusts the X-Forwarded-For HTTP header in requests to log the request source IP address (used AAA audit). False by default. Starting with Netshot 0.17.1.
 
 #### Syslog server
 
@@ -59,7 +59,13 @@ The embedded SNMP trap receiver listens for SNMP traps to detect changes on devi
 
 *   `netshot.snmptrap.port = 1162`: sets the UDP port to listen SNMP traps on. The default is 162, which requires root permissions under Linux.
 *   `netshot.snmptrap.community = public`: sets the SNMP community of the traps sent to Netshot for change detection. The default is "NETSHOT". Starting with Netshot 0.18, the parameter can be a list of communities (separated by spaces).
-*   `netshot.snmptrap.disabled = true`: disables the embedded SNMP trap receiver. It is enabled by default
+*   `netshot.snmptrap.engineid = 00:01:02:03:04:05`: sets the SNMP engine ID. The default is auto-generated at startup. Starting with Netshot 0.19.
+*   `netshot.snmptrap.user = user1 SHA2|AES128 netshotauth netshotpriv user2 AES256 pass2`: sets the SNMPv3 user(s) to authenticate traps from devices. Starting with Netshot 0.19. Multiple entries may be provided (separated by spaces). By default, no SNMPv3 user is defined. The format of one entry is: _username protocols [authkey] [privkey]_ with:
+    *   _username_ = the SNMPv3 username
+    *   _protocols_ = a pipe-separated list of authentication (`MD5`, `SHA`, `HMAC128SHA224`, `HMAC192SHA256`, `HMAC256SHA384`, `HMAC384SHA512`) and privacy (encryption) protocols  (`DES`, `3DES`, `AES128`, `AES192`, `AES256`) for this username
+    *   _authkey_ = the authentication key, if and only if at least one authentication protocol was specified in _protocols_
+    *   _privkey_ = the privacy key, if and only if at least one privacy protocol was specified in _protocols_
+*   `netshot.snmptrap.disabled = true`: disables the embedded SNMP trap receiver. It is enabled by default.
 
 You can choose to make Netshot listen for SNMP traps on port 1162 (non root user) and use iptables to rewrite the destination port. See the installation guide.
 
