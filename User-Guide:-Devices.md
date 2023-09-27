@@ -87,7 +87,7 @@ The _Interfaces_ and _Modules_ tabs are populated by the device driver during sn
 
 The _Configurations_ tab gives the history of configurations of the device.
 
-![image](https://user-images.githubusercontent.com/14115661/105580209-50a8a900-5d8b-11eb-98b2-818b8ee21b3c.png)
+<img width="433" alt="image" src="https://github.com/netfishers-onl/Netshot/assets/14115661/ee6d18b6-c3ba-4794-b6cc-f73e44cee211">
 
 Which items are contained by a configuration is defined by the device driver. Any information that may change over the time, and which changes are important to track should be stored there.
 
@@ -130,3 +130,60 @@ Once connected to the device, Netshot delegates all the snapshot work to the dri
 *   If the device supports the sending of specific SNMP traps or syslog messages whenever its configuration changes, and assuming the driver supports it too, then Netshot can detect the change and will schedule a snapshot to be automatically taken a few minutes later. The requirements:
     *   The device must be configured to send traps or syslog messages to Netshot.
     *   The [SNMP trap receiver](#snmptrapreceiver) or the [Syslog server](#syslogserver) must be enabled in Netshot.
+
+### Running scripts on devices
+
+You can write and execute custom scripts on a device (or a set of devices), to perform, for example, configuration changes.
+To open the run script dialog, click the _Play_ button in the device toolbar.
+
+<img width="672" alt="image" src="https://github.com/netfishers-onl/Netshot/assets/14115661/ff783c67-ad3e-4ec7-acc4-26d97e7bcbb6">
+
+The script must be written in JavaScript. It must contain a function called `run`, which will be the main entry point of the script. It receives two objects as arguments:
+
+* The `cli` object purpose is to execute commands on the device (and collect outputs).
+  * `cli.macro("name")` executes a macro defined in the device driver (mainly used to switch to another CLI mode on the device).
+  * `cli.command("command")` executes the command on the device.
+* The `device` object represents the device, and can be used to retrieve data (as collected by last snapshot).
+
+Since Netshot 0.19, it is possible to define, in the scripts, custom parameters, which will be requested when executing the script.
+For example, consider the following script, for IOS devices:
+
+```js
+const Input = {
+    snmpLocation: {
+        label: "Location",
+        description: "E.g. FR - Toulouse",
+        regExp: /[A-Z]{2} - .+/,
+    },
+    snmpContact: {
+        label: "Contact",
+        optional: true,
+    },
+};
+
+function run(cli, device) {
+    // Change SNMP location and contact
+    const { snmpLocation, snmpContact } = cli.userInputs;
+    cli.macro("configure");
+    cli.command(`snmp-server location ${snmpLocation}`);
+    if (snmpContact) {
+        cli.command(`snmp-server contact ${snmpContact}`);
+    }
+    else {
+        cli.command(`no snmp-server contact`);
+    }
+    cli.macro("end");
+    cli.macro("save");
+}
+```
+
+When running this script, Netshot will display a form so that the user can fill in values for `snmpLocation` and `snmpContact` parameters. These values will then be accessible in `cli.userInputs` object when the script is actually started.
+
+<img width="672" alt="image" src="https://github.com/netfishers-onl/Netshot/assets/14115661/17e29c12-5bd7-4694-8c3f-d8596c3e8950">
+
+
+
+The _Load_ and _Save_ buttons make it easy to store a script and re-execute it later.
+
+
+ 
