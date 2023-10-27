@@ -42,7 +42,7 @@ Compatibility matrix:
 | 0.16.4 - 0.18.x | 21.3.0 |
 | 0.19.0 and newer | 17.0.8-graal |
 
-For moderm GraalVM versions:
+For modern GraalVM versions:
 ```
 $ GRAALVER="17.0.8"
 $ wget https://download.oracle.com/graalvm/17/archive/graalvm-jdk-${GRAALVER}_linux-x64_bin.tar.gz
