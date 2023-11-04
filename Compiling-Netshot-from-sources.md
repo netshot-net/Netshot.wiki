@@ -1,17 +1,16 @@
 # Prerequisites
 
 You need:
-* JDK 11
+* GraalVM JDK (check installation instructions for proper version)
 * Git
-* Maven
 
 # Instructions
 
 ```
 $ git clone https://github.com/netfishers-onl/Netshot.git
 $ cd netshot
-$ mvn clean
-$ mvn package
+$ ./mvnw clean
+$ ./mvnw package
 ```
 
 The resulting JAR, `netshot.jar` should be found under `target` folder.
@@ -19,6 +18,6 @@ The resulting JAR, `netshot.jar` should be found under `target` folder.
 # Check CVE alerts
 
 ```
-$ mvn verify
+$ ./mvnw verify
 ```
 
