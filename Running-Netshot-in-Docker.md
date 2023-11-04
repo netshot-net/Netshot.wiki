@@ -1,4 +1,4 @@
-# Using docker-compose to run all components
+# Using Compose to run all components
 Example of docker-compose.yml file:
 
 ```yaml
