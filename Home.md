@@ -1,12 +1,12 @@
 Welcome to the Netshot wiki!
 
 # Installation guides
+* **[[Running Netshot in Docker]]**
 * **[[Installing Netshot 0.16 or more recent on Linux server]]**
 * [[Installing Netshot 0.15.2 (or older) on Ubuntu 16 or later (or any Debian based distribution)]]
 * [[Installing Netshot 0.15.2 (or older) on Redhat or CentOS]]
 * **[Releases and downloads](https://github.com/netfishers-onl/Netshot/releases)**
 * [[Upgrade Guide|Updating Netshot to a new version]]
-* [[Running Netshot in Docker]]
 
 
 # User guides
