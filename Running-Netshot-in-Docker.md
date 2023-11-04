@@ -16,7 +16,7 @@ docker run netshot:$VERSION
 ````
 
 # Using docker-compose to run all components. 
-# This assumes you have manually built the necessary components or this will fail to run. 
+This assumes you have manually built the necessary components or this will fail to run. 
 
 The docker-compose example file provided in the repository starts Netshot along with a PostgreSQL database and a reverse proxy.
 ```
