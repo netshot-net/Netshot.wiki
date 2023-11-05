@@ -1,5 +1,8 @@
 # Using Compose to run all components
-Example of docker-compose.yml file:
+
+The fastest way to run Netshot is to start the following Docker stack.
+
+Save this into a file called `docker-compose.yml`:
 
 ```yaml
 services:
@@ -68,13 +71,26 @@ networks:
   database:
 ```
 
-To start with recent Docker:
+Then you can start the stack:
 
 ```
 docker compose up -d
 ```
 
-# Building the container
+
+# From code repository
+## Compose stack
+
+To fetch the current code, build and start Netshot (along with DB and reverse proxy containers):
+
+```
+git clone https://github.com/netfishers-onl/Netshot
+cd Netshot
+docker compose up -d
+````
+
+
+## Local build of the container
 
 ```
 # Select a specific version
@@ -84,9 +100,3 @@ cd Netshot
 git checkout v$VERSION
 docker build -t netshot:$VERSION .
 ```
-
-# Starting the container
-
-```
-docker run netshot:$VERSION
-````
