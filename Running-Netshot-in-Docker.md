@@ -1,6 +1,6 @@
 # Using Compose to run all components
 
-The fastest way to run Netshot is to start the following Docker stack.
+The fastest way to run Netshot is to use Docker Compose to start all required components.
 
 Save this into a file called `docker-compose.yml`:
 
@@ -76,6 +76,11 @@ Then you can start the stack:
 ```
 docker compose up -d
 ```
+
+You can try different versions of the Netshot container:
+* `ghcr.io/netfishers-onl/netshot:latest` for the last release
+* `ghcr.io/netfishers-onl/netshot:master` for the latest code
+* `ghcr.io/netfishers-onl/netshot:sha-...` for a specific commit
 
 
 # From code repository
