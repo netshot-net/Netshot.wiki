@@ -9,3 +9,21 @@ If snapshots keep failing on a specific device, you may want to collect a full t
 ![](https://user-images.githubusercontent.com/14115661/91665298-d7b36700-eaf4-11ea-91d6-724586654713.png)
 
 3. After the snapshot has failed, just click the `Download debug logs` link to get the full trace.
+
+# Capturing SSH traces
+
+1. Add the following line to /etc/netshot.conf:
+
+```
+netshot.log.class.onl.netfishers.netshot.device.access.Ssh$JschLogger = ALL
+```
+
+2. Reload Netshot to apply:
+
+```bash
+systemctl reload netshot.service
+```
+
+3. Start a snapshot and extract the logs from `/var/log/netshot/netshot.log`.
+
+4. Remove the config line and reload Netshot to disable temporary debug.
