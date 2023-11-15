@@ -6,8 +6,8 @@ cd /usr/local/netshot
 mkdir python && cd python
 graalpython -m venv venv
 source venv/bin/activate
-/usr/local/netshot/python/venv/bin/graalpython -m pip install --upgrade pip
-pip3 install [some package]
+/usr/local/netshot/python/venv/bin/graalpy -m pip install --upgrade pip
+pip install [some package]
 ```
 
 Add the following line to `netshot.conf`:
