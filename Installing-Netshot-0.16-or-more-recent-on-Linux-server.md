@@ -5,16 +5,16 @@ Install the database engine:
 ```
 $ sudo apt-get install postgresql
 # OR
-$ sudo yum install postgresql12-server postgresql12
+$ sudo yum install postgresql15-server postgresql15
 # or any other way depending on your package manager
 ```
 
 Create database and user for Netshot:
 
 ```
-$ sudo /usr/pgsql-12/bin/postgresql-12-setup initdb # For RHEL/CentOS
-$ sudo systemctl enable postgresql-12.service       # For RHEL/CentOS
-$ sudo systemctl start postgresql-12.service        # For RHEL/CentOS
+$ sudo /usr/pgsql-15/bin/postgresql-15-setup initdb # For RHEL/CentOS
+$ sudo systemctl enable postgresql-15.service       # For RHEL/CentOS
+$ sudo systemctl start postgresql-15.service        # For RHEL/CentOS
 $ sudo -u postgres psql
 # CREATE USER netshot WITH ENCRYPTED PASSWORD 'netshot';
 # CREATE DATABASE netshot01 WITH OWNER 'netshot' ENCODING 'UTF8' TEMPLATE template0;
