@@ -49,6 +49,7 @@ $ wget https://download.oracle.com/graalvm/17/archive/graalvm-jdk-${GRAALVER}_li
 # OR
 $ curl -L https://download.oracle.com/graalvm/17/archive/graalvm-jdk-${GRAALVER}_linux-x64_bin.tar.gz --remote-name
 $ tar xvzf graalvm-jdk-${GRAALVER}_linux-x64_bin.tar.gz
+$ rm -f graalvm-jdk-${GRAALVER}_linux-x64_bin.tar.gz
 $ sudo mkdir /usr/lib/jvm
 $ sudo mv graalvm-jdk-${GRAALVER}* /usr/lib/jvm/
 $ sudo chown -R root:root /usr/lib/jvm/graalvm-jdk-${GRAALVER}*
