@@ -58,6 +58,7 @@ You can choose to make Netshot listen for Syslog on port 1514 (non root user) an
 The embedded SNMP trap receiver listens for SNMP traps to detect changes on devices.
 
 *   `netshot.snmptrap.port = 1162`: sets the UDP port to listen SNMP traps on. The default is 162, which requires root permissions under Linux.
+*   `netshot.snmptrap.listenaddress = 0.0.0.0`: sets the IP address to bind for. The default is 0.0.0.0. Starting with Netshot 0.20.
 *   `netshot.snmptrap.community = public`: sets the SNMP community of the traps sent to Netshot for change detection. The default is "NETSHOT". Starting with Netshot 0.18, the parameter can be a list of communities (separated by spaces).
 *   `netshot.snmptrap.engineid = 00:01:02:03:04:05`: sets the SNMP engine ID. The default is auto-generated at startup. Starting with Netshot 0.19.
 *   `netshot.snmptrap.user = user1 SHA2|AES128 netshotauth netshotpriv user2 AES256 pass2`: sets the SNMPv3 user(s) to authenticate traps from devices. Starting with Netshot 0.19. Multiple entries may be provided (separated by spaces). By default, no SNMPv3 user is defined. The format of one entry is: _username protocols [authkey] [privkey]_ with:
