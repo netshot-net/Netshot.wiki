@@ -40,16 +40,17 @@ Example with cUrl:
 $ curl -v -X POST -H "Content-Type: application/json" -H "Accept: application/json" -d '{ "username": "script", "password": "automation" }' https://[server:port]/api/user
 ```
 
-Note down the authentication cookie (`JSESSIONID=[the ID]`), then use it in subsequent calls:
+Note down the authentication cookie (`NetshotSessionID=[the ID]`), then use it in subsequent calls:
 
 ```
-$ curl -v -X POST -H "Content-Type: application/json" -H "Accept: application/json" -H "Cookie: JSESSIONID=[the ID]" -d '...' https://[server:port]/api/...
+$ curl -v -X POST -H "Content-Type: application/json" -H "Accept: application/json" -H "Cookie: NetshotSessionID=[the ID]" -d '...' https://[server:port]/api/...
 ```
 
 ```
-$ curl -v -X DELETE -H "Accept: application/json" -H "Cookie: JSESSIONID=[the ID]" https://[server:port]/api/user/0
+$ curl -v -X DELETE -H "Accept: application/json" -H "Cookie: NetshotSessionID=[the ID]" https://[server:port]/api/user/0
 ```
 
+Note: Use `JSESSIONID` in Netshot < 0.20
 
 # Example
 
