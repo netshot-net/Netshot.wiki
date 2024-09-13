@@ -73,13 +73,13 @@ You can choose to make Netshot listen for SNMP traps on port 1162 (non root user
 #### User authentication
 
 Local authentication:
-*   `netshot.aaa.passwordpolicy.maxhistory = 5`: defines the number of password hashes to keep for each user, in order to check that the same password is not re-used over the last changes.
-*   `netshot.aaa.passwordpolicy.maxduration = 10`: after this number of days, the user trying to login will have to change again the account password.
-*   `netshot.aaa.passwordpolicy.mintotalchars = 3`: the minimum length of a password.
-*   `netshot.aaa.passwordpolicy.minspecialchars = 3`: the minimum number of special characters (`!"#$%&'()*+,-./:;<=>?@\\[\\]\\^_{}|~`) in any new password.
-*   `netshot.aaa.passwordpolicy.minnumericalchars = 3`: the minimum number of numerical characters in any new password.
-*   `netshot.aaa.passwordpolicy.minlowercasechars = 3`: the minimum number of (latin) lower case characters in any new password.
-*   `netshot.aaa.passwordpolicy.minuppercasechars = 3`: the minimum number of (latin) upper case characters in any new password.
+*   `netshot.aaa.passwordpolicy.maxhistory = 5`: defines the number of password hashes to keep for each user, in order to check that the same password is not re-used over the last changes. Starting with Netshot 0.20.
+*   `netshot.aaa.passwordpolicy.maxduration = 10`: after this number of days, the user trying to login will have to change again the account password. Starting with Netshot 0.20.
+*   `netshot.aaa.passwordpolicy.mintotalchars = 3`: the minimum length of a password. Starting with Netshot 0.20.
+*   `netshot.aaa.passwordpolicy.minspecialchars = 3`: the minimum number of special characters (`!"#$%&'()*+,-./:;<=>?@\\[\\]\\^_{}|~`) in any new password. Starting with Netshot 0.20.
+*   `netshot.aaa.passwordpolicy.minnumericalchars = 3`: the minimum number of numerical characters in any new password. Starting with Netshot 0.20.
+*   `netshot.aaa.passwordpolicy.minlowercasechars = 3`: the minimum number of (latin) lower case characters in any new password. Starting with Netshot 0.20.
+*   `netshot.aaa.passwordpolicy.minuppercasechars = 3`: the minimum number of (latin) upper case characters in any new password. Starting with Netshot 0.20.
 
 RADIUS authentication:
 *   `netshot.aaa.radius1.ip = 1.2.3.4`, `netshot.aaa.radius1.authport = 1812`, `netshot.aaa.radius1.secret = MyKey#1`: defines the first RADIUS server to be used for user authentication.
