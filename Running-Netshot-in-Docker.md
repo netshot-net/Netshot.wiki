@@ -2,7 +2,7 @@
 
 The fastest way to run Netshot is to use Docker Compose to start all required components.
 
-```
+```bash
 wget https://raw.githubusercontent.com/netfishers-onl/Netshot/master/dist/compose.yaml
 docker compose up -d
 ```
