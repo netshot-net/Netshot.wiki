@@ -23,7 +23,7 @@ $ sudo -u postgres psql
 
 Note: Please see the Security customization section below in regards to the database access password.
 
-For RHEL/CentOS, ensure local MD5-based connections to the PostgreSQL DB are allowed, i.e. the presence of following lines in `/var/lib/pgsql/12/data/pg_hba.conf`:
+For RHEL/CentOS, ensure local MD5-based connections to the PostgreSQL DB are allowed, i.e. the presence of following lines in `/var/lib/pgsql/15/data/pg_hba.conf`:
 
 ```
 host    all             all             127.0.0.1/32            md5
@@ -38,26 +38,23 @@ Compatibility matrix:
 
 | Netshot | Graal |
 |---------|-------|
-| 0.16.0 - 0.16.3 | 21.1.0 |
-| 0.16.4 - 0.18.x | 21.3.0 |
-| 0.19.0 and newer | 17.0.8-graal |
+| 0.16.0 - 0.16.3 | 21.1.0 (former numbering) |
+| 0.16.4 - 0.18.x | 21.3.0 (former numbering) |
+| 0.19.x | 17.0.8-graal |
+| 0.20.0 and newer | 21.0.4-graal |
 
 For modern GraalVM versions:
 ```
-$ GRAALVER="17.0.8"
-$ wget https://download.oracle.com/graalvm/17/archive/graalvm-jdk-${GRAALVER}_linux-x64_bin.tar.gz
+$ GRAALVM_VERSION="21.0.4"
+$ wget --quiet https://download.oracle.com/graalvm/${GRAALVM_VERSION%%.*}/archive/graalvm-jdk-${GRAALVM_VERSION}_linux-x64_bin.tar.gz && \ 
+    tar xvzf graalvm-jdk-${GRAALVM_VERSION}_linux-x64_bin.tar.gz && \
+    rm -f graalvm-jdk-${GRAALVM_VERSION}_linux-x64_bin.tar.gz && \
+    JDIR=$(ls -d graalvm-jdk-${GRAALVM_VERSION}* | tail -n 1) && \
+    mkdir ${JDIR}/languages && \
+    sudo mv ${JDIR} /usr/lib/jvm/${JDIR}
+$ sudo update-alternatives --install /usr/bin/java java /usr/lib/jvm/${JDIR}/bin/java 92200
 # OR
-$ curl -L https://download.oracle.com/graalvm/17/archive/graalvm-jdk-${GRAALVER}_linux-x64_bin.tar.gz --remote-name
-$ tar xvzf graalvm-jdk-${GRAALVER}_linux-x64_bin.tar.gz
-$ rm -f graalvm-jdk-${GRAALVER}_linux-x64_bin.tar.gz
-$ sudo mkdir /usr/lib/jvm
-$ sudo mv graalvm-jdk-${GRAALVER}* /usr/lib/jvm/
-$ sudo chown -R root:root /usr/lib/jvm/graalvm-jdk-${GRAALVER}*
-$ sudo chmod 755 /usr/lib/jvm/graalvm-jdk-${GRAALVER}*
-$ sudo ln -sfn /usr/lib/jvm/graalvm-jdk-${GRAALVER}* /usr/lib/jvm/graalvm
-$ sudo update-alternatives --install /usr/bin/java java /usr/lib/jvm/graalvm/bin/java 92100
-# OR
-$ sudo alternatives --install /usr/bin/java java /usr/lib/jvm/graalvm/bin/java 92100
+$ sudo alternatives --install /usr/bin/java java /usr/lib/jvm/graalvm/bin/java 92200
 ```
 
 Check that `java` now points to GraalVM JRE:
@@ -68,9 +65,11 @@ $ java -version 2>&1 | grep Environment | grep GraalVM
 
 It should return something like:
 
-`Java(TM) SE Runtime Environment Oracle GraalVM 17.0.8+9.1 (build 17.0.8+9-LTS-jvmci-23.0-b14)`
+```
+Java(TM) SE Runtime Environment Oracle GraalVM 21.0.4+8.1 (build 21.0.4+8-LTS-jvmci-23.1-b41)
+```
 
-Install the JS and Python languages from GraalVM:
+For GraalVM 17, install the JS and Python languages from GraalVM (ignore for GraalVM 21):
 
 ```
 sudo /usr/lib/jvm/graalvm/bin/gu install js python
