@@ -78,9 +78,13 @@ sudo /usr/lib/jvm/graalvm/bin/gu install js python
 **3. Other prerequisites**
 
 Some basic packages are required to be installed under RHEL/CentOS:
-
 ```
 sudo yum install tar unzip freetype fontconfig dejavu-sans-fonts
+```
+
+For Debian/Ubuntu:
+```
+sudo apt install fontconfig
 ```
 
 
