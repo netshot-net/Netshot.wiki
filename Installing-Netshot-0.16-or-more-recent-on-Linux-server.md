@@ -54,6 +54,7 @@ $ wget --quiet https://download.oracle.com/graalvm/${GRAALVM_VERSION%%.*}/archiv
     sudo mkdir -p /usr/lib/jvm && \
     sudo mv ${JDIR} /usr/lib/jvm/${JDIR}
 $ sudo update-alternatives --install /usr/bin/java java /usr/lib/jvm/${JDIR}/bin/java 92200
+$ sudo update-alternatives --set java /usr/lib/jvm/${JDIR}/bin/java
 # OR
 $ sudo alternatives --install /usr/bin/java java /usr/lib/jvm/graalvm/bin/java 92200
 ```
