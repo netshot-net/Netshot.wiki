@@ -36,6 +36,17 @@ The configuration parameters may also be passed to Netshot using environment var
 
 *   `netshot.db.readurl = jdbc:postgresql://otherserver:5432/netshot01?sslmode=disable`: sets the URI to access a secondary database, in read-only mode - starting with Netshot 0.17. The default is no secondary database. Please check [[High availability guide|Clustering and High Availability]] for more details.
 
+* Advanced DB pooling advanced configuration: see [[C3P0 documentation|https://www.mchange.com/projects/c3p0/#configuration]] for details
+  - `netshot.db.pooler.minpoolsize = 5`
+  - `netshot.db.pooler.maxpoolsize = 30`
+  - `netshot.db.pooler.maxidletimeout = 1800`
+  - `netshot.db.pooler.maxconnectionage = 0`
+  - `netshot.db.pooler.testconnectiononcheckout = true`
+  - `netshot.db.pooler.testconnectiononcheckin = false`
+  - `netshot.db.pooler.idleconnectiontestperiod = 0`
+  - `netshot.db.pooler.connectionisvalidtimeout = 0`
+  - `netshot.db.pooler.unreturnedconnectiontimeout = 1800`
+
 #### Embedded HTTP server
 
 *   `netshot.http.ssl.enabled = true`: enables or disables SSL mode (https vs http) of the embedded webserver. The default is true. (Netshot >= 0.15.3)
