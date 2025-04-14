@@ -41,11 +41,12 @@ Compatibility matrix:
 | 0.16.0 - 0.16.3 | 21.1.0 (former numbering) |
 | 0.16.4 - 0.18.x | 21.3.0 (former numbering) |
 | 0.19.x | 17.0.8-graal |
-| 0.20.0 and newer | 21.0.4-graal |
+| 0.20.x | 21.0.4-graal |
+| 0.21.0 and newer | 21.0.6-graal |
 
 For modern GraalVM versions:
 ```
-$ GRAALVM_VERSION="21.0.4"
+$ GRAALVM_VERSION="21.0.6"
 $ wget --quiet https://download.oracle.com/graalvm/${GRAALVM_VERSION%%.*}/archive/graalvm-jdk-${GRAALVM_VERSION}_linux-x64_bin.tar.gz && \ 
     tar xvzf graalvm-jdk-${GRAALVM_VERSION}_linux-x64_bin.tar.gz && \
     rm -f graalvm-jdk-${GRAALVM_VERSION}_linux-x64_bin.tar.gz && \
