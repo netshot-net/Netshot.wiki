@@ -9,7 +9,7 @@
 Backup the following:
 * Your installation folder, e.g. `/usr/local/netshot`
 * Your drivers (if your have customized any), e.g. `/usr/local/netshot/drivers`
-* Your database (using `mysqldump` for example)
+* Your database (using `pg_dump` for example)
 * Your configuration file, e.g. `/etc/netshot.conf`
 
 3. Stop Netshot
@@ -19,6 +19,7 @@ Backup the following:
 `sudo cp netshot.jar /usr/local/netshot`
 
 5. Check release notes for any required additional actions
+You might have to upgrade Java version on the system.
 See the special update notes section in the [Update file](https://github.com/netfishers-onl/Netshot/blob/master/dist/UPDATE.txt).
 
 6. Ensure compatibility of your own drivers
