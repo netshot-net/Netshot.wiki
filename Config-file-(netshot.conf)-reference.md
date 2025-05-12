@@ -54,6 +54,7 @@ The configuration parameters may also be passed to Netshot using environment var
 *   `netshot.http.ssl.keystore.pass = pass2`: sets the password of the keystore containing the SSL certificate for the embedded HTTPS server. The default is netshotpass.
 *   `netshot.http.baseport = 9443`: sets the TCP port of the embedded HTTPS server. The default is 8443.
 *   `netshot.http.trustxforwardedfor = true`: trusts the X-Forwarded-For HTTP header in requests to log the request source IP address (used AAA audit). False by default. Starting with Netshot 0.17.1.
+*   `netshot.http.sessioncookiename = NetshotSessionID`: sets the name of the session cookie. Starting with Netshot 0.21.2.
 
 #### Syslog server
 
