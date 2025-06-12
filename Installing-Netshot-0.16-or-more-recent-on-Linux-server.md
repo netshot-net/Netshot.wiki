@@ -36,13 +36,13 @@ Netshot requires the [GraalVM](https://www.graalvm.org) JRE (in order to run Jav
 
 Compatibility matrix:
 
-| Netshot | Graal |
-|---------|-------|
-| 0.16.0 - 0.16.3 | 21.1.0 (former numbering) |
-| 0.16.4 - 0.18.x | 21.3.0 (former numbering) |
-| 0.19.x | 17.0.8-graal |
-| 0.20.x | 21.0.4-graal |
-| 0.21.0 and newer | 21.0.6-graal |
+| Netshot | Graal | Polyglot |
+|---------|-------|----------|
+| 0.16.0 - 0.16.3 | 21.1.0 (former numbering) | - |
+| 0.16.4 - 0.18.x | 21.3.0 (former numbering) | - |
+| 0.19.x | 17.0.8-graal | - |
+| 0.20.x | 21.0.4-graal | 23.1.5 |
+| 0.21.0 and newer | 21.0.6-graal | 24.1.2 |
 
 For modern GraalVM versions:
 ```
@@ -186,3 +186,14 @@ netshot.syslog.port = 514
 netshot.snmptrap.port = 162
 ```
 Although running with non-root user, Netshot should be able to listen to privileged UDP ports thanks to `CAP_NET_BIND_SERVICE` capability set by SystemD launch file.
+
+**11. Optional - GraalPy**
+
+If you are willing to use Python scripts within Netshot along with extra packages, you may want to install GraalPy locally:
+
+$ GRAALPY_VERSION="24.1.2" # That's the 'Polyglot" column of Compatiblity matrix above
+$  wget --quiet https://github.com/oracle/graalpython/releases/download/graal-${GRAALPY_VERSION}/graalpy-jvm-${GRAALPY_VERSION}-linux-amd64.tar.gz && \
+    tar xvzf graalpy-jvm-${GRAALPY_VERSION}-linux-amd64.tar.gz && \
+    mv graalpy-${GRAALPY_VERSION}-linux-amd64 graalpy
+
+One GraalPy install, you can create a virtualenv to install external packages: please see https://github.com/netfishers-onl/Netshot/wiki/Python-virtualenv-for-additional-packages
