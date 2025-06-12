@@ -7,6 +7,7 @@ mkdir python && cd python
 # For versions between 0.16.2 and 0.20.0 (excluded):
 graalpython -m venv venv
 # For versions 0.21.2+
+# Please check last section of installation guide if you are missing graalpy
 /usr/lib/graalpy/bin/graalpy -m venv venv  
 source venv/bin/activate
 /usr/local/netshot/python/venv/bin/graalpy -m pip install --upgrade pip
