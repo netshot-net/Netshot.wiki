@@ -194,6 +194,6 @@ If you are willing to use Python scripts within Netshot along with extra package
 $ GRAALPY_VERSION="24.1.2" # That's the 'Polyglot" column of Compatiblity matrix above
 $  wget --quiet https://github.com/oracle/graalpython/releases/download/graal-${GRAALPY_VERSION}/graalpy-jvm-${GRAALPY_VERSION}-linux-amd64.tar.gz && \
     tar xvzf graalpy-jvm-${GRAALPY_VERSION}-linux-amd64.tar.gz && \
-    mv graalpy-${GRAALPY_VERSION}-linux-amd64 graalpy
+    mv graalpy-${GRAALPY_VERSION}-linux-amd64 /usr/lib/graalpy
 
 One GraalPy install, you can create a virtualenv to install external packages: please see https://github.com/netfishers-onl/Netshot/wiki/Python-virtualenv-for-additional-packages
