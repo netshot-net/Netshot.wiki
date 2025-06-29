@@ -115,6 +115,16 @@ TACACS+ authentication:
 *   `netshot.aaa.tacacs.role.executereadwritelevelrole = execute-read-write`: name of the role as returned by the TACACS+ server which would assign execute/read/write level to the user.
 *   `netshot.aaa.tacacs.role.readwritelevelrole = read-write`: name of the role as returned by the TACACS+ server which would assign read/write level to the user.
 
+OIDC authentication (Netshot >= 0.22):
+*   `netshot.aaa.oidc.idp.url = https://idp/path/to/realm`: URL of the OIDC Identity Provider to use.
+*   `netshot.aaa.oidc.clientid = netshot`: the client ID.
+*   `netshot.aaa.oidc.clientsecret = MySecret`: the client secret.
+*   `netshot.aaa.oidc.usernameclaimname = preferred_username`: the claim (in ID Token) to use as Netshot username.
+*   `netshot.aaa.oidc.role.defaultlevel = 0`: the default permission level to apply to OIDC-authenticated user in case no claim is provided for role.
+*   `netshot.aaa.oidc.role.claimname = role`: the name of the claim to use in ID token to read the user role.
+*   `netshot.aaa.oidc.role.adminlevelrole = admin`: name of the role as returned by the IdP in the role claim which would assign admin level to the user.
+*   `netshot.aaa.oidc.role.executereadwritelevelrole = execute-read-write`: name of the role as returned by the IdP in the role claim which would assign execute-read-write level to the user.
+
 Other:
 *   `netshot.aaa.maxidletime = 1200`: sets the maximum idle time for a logged in user, after which he/she will be disconnected. In seconds. The default is 1800.
 
