@@ -7,16 +7,28 @@ See [dedicated page](https://github.com/netfishers-onl/Netshot/wiki/Config-file-
 
 ### Authentication
 
-Netshot supports both local and remote accounts. Local means the authentication process stays local to Netshot (the user is stored in the local database) while remote means that authentication is delegated to a RADIUS or a TACACS+ server.
+Netshot supports both local and remote accounts. Local means the authentication process stays local to Netshot (the user is stored in the local database) while remote means that authentication is delegated to a RADIUS or a TACACS+ server or an OIDC Identity Provider.
 
-When an user tries to log into Netshot, Netshot first looks for a _local_ account in the database. If the local account exists, it checks the password and accepts or denies the user based on that, with the assigned permission level. If the local account doesn't exist, and at least one RADIUS (or a TACACS+) server is configured, Netshot will try a RADIUS/TACACS+ challenge. If RADIUS/TACACS+ fails, then the user is rejected. If it succeeds, the user is allowed as visitor by default. If the RADIUS response contains a Service-Type attribute equals to _AdministrativeUser_ (well known value), then the user is allowed as admin. If the Service-Type attributes equals to _OutboundUser_ then the user gets read-write and device command permissions. If the Service-Type attribute equals to _NASPromptUser_ then the user gets read-write permissions. However if the user exists in the database as _remote_ user, and has been successfully authenticated by RADIUS, then the permission level locally assigned to the account will override the RADIUS-provided level. For TACACS+, the `role` attribute is checked against known values: `admin`, `execute-read-write`, `read-write` (this can be customized further in the config file).
+When an user tries to log into Netshot, Netshot first looks for a _local_ account in the database. If the local account exists, it checks the password and accepts or denies the user based on that, with the assigned permission level.
+
+If the local account doesn't exist, and at least one RADIUS (or a TACACS+) server is configured, Netshot will try a RADIUS/TACACS+ challenge. If RADIUS/TACACS+ fails, then the user is rejected. If it succeeds, the user is allowed as visitor by default. If the RADIUS response contains a Service-Type attribute equals to _AdministrativeUser_ (well known value), then the user is allowed as admin. If the Service-Type attributes equals to _OutboundUser_ then the user gets read-write and device command permissions. If the Service-Type attribute equals to _NASPromptUser_ then the user gets read-write permissions. However if the user exists in the database as _remote_ user, and has been successfully authenticated by RADIUS, then the permission level locally assigned to the account will override the RADIUS-provided level. For TACACS+, the `role` attribute is checked against known values: `admin`, `execute-read-write`, `read-write` (this can be customized further in the config file).
+An other option is OpenID Connect (OIDC - starting with Netshot 0.22). Netshot only supports Authorization Code flow with authenticated client. OIDC is used for initial authentication only: once the user is successfully authenticated, the rest of the session in based on locally-significant cookie between Netshot Web server and the user's browser. When this mode is enabled, the authentication process is:
+- At startup and time to time, Netshot downloads the IdP metadata from the well known discovery URL based on configured IdP URL.
+- The user sees a SSO login button on the frontpage of the Netshot web application
+- Clicking the button redirects to the SSO IdP
+- Once the user is successfully authenticated on the SSO IdP, the user is redirected back to the Netshot web application with a temporary authorization code
+- The web application verifies the returned state and posts the authorization code to the Netshot backend
+- The Netshot server exchanges the code with a token by contacting the IdP and authenticating itself with the configured client ID and secret.
+- Netshot validates the received token and uses username and role from mapped claims in the ID token.
+- Netshot creates a session for the authenticated user, and pass a cookie to the web application to track this session.
+- Next requests from the web application will use the cookie to authenticate.
 
 To enable local authentication, simply create _local_ accounts in the Admin page.
 
 *   Users with _visitor_ permissions may only see the content of Netshot, then cannot change anything.
 *   Users with _operator_ permissions have also read only permissions, but they can start simple standard tasks (run snapshots, diagnostics, compliance checks). Added with Netshot 0.19.
 *   Users with _read-write_ permissions may see, create, edit, delete everything, schedule tasks, but they cannot create, edit or create device scripts and diagnostics, nor touch to the items from the Admin tab.
-*   Users with _read-write & device commands_ permissions may also alter scripts and diagnostics.
+*   Users with _read-write & execute commands_ permissions may also alter scripts and diagnostics.
 *   Users with _admin_ permissions may do everything.
 
 To enable RADIUS authentication, you have to declare the server(s) in the Netshot configuration file. You can have up to 3 servers. They will be tried one by one until one responds. For instance:
@@ -38,6 +50,13 @@ netshot.aaa.tacacs1.secret = MyKey#1
 netshot.aaa.tacacs2.ip = 1.2.3.5
 netshot.aaa.tacacs2.authport = 1812
 netshot.aaa.tacacs2.secret = MyKey#1
+```
+
+To enable OIDC authentication, you need to configure at least the IdP URL and client ID and secret in the Netshot configuration file:
+```
+netshot.aaa.oidc.idp.url = https://idp/path/to/realm
+netshot.aaa.oidc.clientid = netshot
+netshot.aaa.oidc.clientsecret = MySecret
 ```
 
 
