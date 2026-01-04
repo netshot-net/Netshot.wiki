@@ -42,11 +42,12 @@ Compatibility matrix:
 | 0.16.4 - 0.18.x | 21.3.0 (former numbering) | - |
 | 0.19.x | 17.0.8-graal | - |
 | 0.20.x | 21.0.4-graal | 23.1.5 |
-| 0.21.0 and newer | 21.0.6-graal | 24.1.2 |
+| 0.21.x - 0.23.x | 21.0.6-graal | 24.1.2 |
+| 0.24.0 and newer | 21.0.9-graal | 24.2.2 |
 
 For modern GraalVM versions:
 ```
-$ GRAALVM_VERSION="21.0.6"
+$ GRAALVM_VERSION="21.0.9"
 $ wget --quiet https://download.oracle.com/graalvm/${GRAALVM_VERSION%%.*}/archive/graalvm-jdk-${GRAALVM_VERSION}_linux-x64_bin.tar.gz && \ 
     tar xvzf graalvm-jdk-${GRAALVM_VERSION}_linux-x64_bin.tar.gz && \
     rm -f graalvm-jdk-${GRAALVM_VERSION}_linux-x64_bin.tar.gz && \
@@ -191,7 +192,7 @@ Although running with non-root user, Netshot should be able to listen to privile
 
 If you are willing to use Python scripts within Netshot along with extra packages, you may want to install GraalPy locally:
 
-$ GRAALPY_VERSION="24.1.2" # That's the 'Polyglot" column of Compatiblity matrix above
+$ GRAALPY_VERSION="24.2.2" # That's the 'Polyglot" column of Compatiblity matrix above
 $  wget --quiet https://github.com/oracle/graalpython/releases/download/graal-${GRAALPY_VERSION}/graalpy-jvm-${GRAALPY_VERSION}-linux-amd64.tar.gz && \
     tar xvzf graalpy-jvm-${GRAALPY_VERSION}-linux-amd64.tar.gz && \
     mv graalpy-${GRAALPY_VERSION}-linux-amd64 /usr/lib/graalpy
