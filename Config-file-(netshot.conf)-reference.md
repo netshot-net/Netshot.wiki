@@ -104,7 +104,7 @@ Starting with version 0.24, Netshot embeds a SSH server. The primary usage is to
 Some equipements, such as Cisco ISE, require the server port to be TCP/22. In such case, to avoid listening on reserved port 22 and to avoid a conflict with system OpenSSH server, one may use iptables to rewrite 22 to 2022 for specific remote devices.
 For example, assuming the configuration is:
 ```
-#netshot.sshserver.port = 11022
+netshot.sshserver.port = 11022
 netshot.sshserver.externalport = 22
 ```
 and that devices to manage are in 10.255.255.0/24, the following port rewrite might be added to Netshot server:
