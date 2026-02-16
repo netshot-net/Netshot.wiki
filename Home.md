@@ -21,7 +21,7 @@ Welcome to the Netshot wiki!
   * [Device drivers](https://github.com/netfishers-onl/Netshot/wiki/User-Guide:-Device-drivers)
   * [Clustering and High Availability](https://github.com/netfishers-onl/Netshot/wiki/Clustering-and-High-Availability)
 * [List of supported devices](https://github.com/netfishers-onl/Netshot/tree/master/src/main/resources/drivers)
-* [Config file (netshot.conf) reference](https://github.com/netfishers-onl/Netshot/wiki/Config-file-(netshot.conf)-reference)
+* **[Config file (netshot.conf) reference](https://github.com/netfishers-onl/Netshot/wiki/Config-file-(netshot.conf)-reference)**
 * [Snapshot troubleshooting](https://github.com/netfishers-onl/Netshot/wiki/Snapshot-troubleshooting)
 * [Loading an alternative driver into Netshot](https://github.com/netfishers-onl/Netshot/wiki/Loading-an-alternative-driver-into-Netshot)
 * [Using the REST API](https://github.com/netfishers-onl/Netshot/wiki/Using-the-REST-API)
