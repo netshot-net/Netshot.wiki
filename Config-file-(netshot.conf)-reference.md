@@ -82,6 +82,36 @@ The embedded SNMP trap receiver listens for SNMP traps to detect changes on devi
 
 You can choose to make Netshot listen for SNMP traps on port 1162 (non root user) and use iptables to rewrite the destination port. See the installation guide.
 
+
+#### SSH server
+
+Starting with version 0.24, Netshot embeds a SSH server. The primary usage is to allow managed devices to upload their backup archive to Netshot using SCP or SFTP (Fortinet FortiManager/FortiAnalyzer devices for example).
+
+*   `netshot.sshserver.enabled = true`: enables or disables the embedded SSH server. It is enabled by default.
+*   `netshot.sshserver.sftp.enabled = true`: enables or disables the SFTP server (requires SSH server to be enabled). It is enabled by default.
+*   `netshot.sshserver.scp.enabled = true`: enables or disables the SCP server (requires SSH server to be enabled). It is enabled by default.
+*   `netshot.sshserver.port = 10022`: sets the TCP port to listen SSH. The default is 2022.
+*   `netshot.sshserver.externalport = 22`: sets the external TCP port as seen by the managed devices. It is the same as `.port` by default, but can be manually set to another value in case there is some form of NAT in between.
+*   `netshot.sshserver.listenaddress = 1.2.3.4`: sets a specific IP address to listen on. The default is 0.0.0.0.
+*   `netshot.sshserver.hostkeypath = /usr/local/netshot/hostkeys`: sets a specific path where to store persistent SSH host keys. The default is to use system temporary folder (which means keys might change at each reboot). In case SSH server is used, it is recommended to create a proper folder on the system and configure it here.
+*   `netshot.sshserver.maxconcurrentsessions = 16`: sets the max number of SSH server concurrent sessions. The default is 10.
+*   `netshot.sshserver.kexalgorithms = diffie-hellman-group18-sha512,diffie-hellman-group16-sha512,diffie-hellman-group14-sha256,diffie-hellman-group-exchange-sha256`: a comma-separated list of key exchange algorithms to use.
+*   `netshot.sshserver.hostkeyalgorithms = ssh-ed25519,secp521r1,secp256r1,rsa-sha2-256,sa-sha2-512,ssh-rsa,ssh-dss`: a comma-separated list of host key algorithms to use.
+*   `netshot.sshserver.ciphers = chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes256-cbc,aes192-ctr,aes192-cbc,aes128-ctr,aes128-cbc`: a comma-separated list of ciphers to use.
+*   `netshot.sshserver.macs = hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-256,hmac-sha2-512`: a comma-separated list of ciphers to use.
+*   `netshot.sshserver.compressionalgorithms = none,zlib`: a comma-separated list of compression algorithms to use.
+
+Some equipements, such as Cisco ISE, require the server port to be TCP/22. In such case, to avoid listening on reserved port 22 and to avoid a conflict with system OpenSSH server, one may use iptables to rewrite 22 to 2022 for specific remote devices.
+For example, assuming the configuration is:
+```
+#netshot.sshserver.port = 11022
+netshot.sshserver.externalport = 22
+```
+and that devices to manage are in 10.255.255.0/24, the following port rewrite might be added to Netshot server:
+```sh
+iptables -t nat -A PREROUTING -p tcp --dport 22 -j REDIRECT --to-port 11022 -s 10.255.255.0/24
+```
+
 #### User authentication
 
 Local authentication:
